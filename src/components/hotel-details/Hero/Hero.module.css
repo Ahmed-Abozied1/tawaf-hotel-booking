@@ -1,0 +1,391 @@
+.main {
+  margin-top: 135px;
+  margin-bottom: 64px;
+}
+
+.headerGrid {
+  margin-bottom: 32px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.hotelNameContainer {
+  margin-bottom: 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.numOfReviewsContainer {
+  margin-top: 10px;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14.63px;
+  color: #112211;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.unknown🤔 {
+  width: 40px;
+  height: 32px;
+  border-radius: 4px;
+  border: 1px solid #8dd3bb;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14.63px;
+  color: #112211;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.priceContainer {
+  margin-bottom: 16px;
+
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 17.07px;
+  color: #c4990b;
+}
+
+.price {
+  font-size: 32px;
+  line-height: 39.01px;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.discountPrice {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 15.45px;
+  color: #c4580b;
+  text-align: right;
+}
+
+[dir="rtl"] .discountPrice {
+  margin-top: 3px;
+}
+
+.discountPrice .price {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 26.48px;
+  text-decoration: line-through;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.actionBtns {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.favBtn,
+.shareBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  border: 1px solid #8dd3bb;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.favBtn img {
+  transition: 0.15s ease;
+}
+
+.favBtn:hover img {
+  scale: 1.15;
+}
+
+.favBtn:active img {
+  scale: 0.9;
+}
+
+.imagesGrid,
+.otherImagesContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.imagesGrid {
+  height: 550px;
+
+  position: relative;
+}
+
+.imagesGrid img {
+  object-fit: cover;
+}
+
+.mainImage,
+.otherImagesContainer,
+.otherImage {
+  border-radius: 12px;
+  overflow: hidden;
+
+  flex: 1 0 45%;
+}
+
+.mainImage,
+.otherImage {
+  position: relative;
+}
+
+.viewAllBtn {
+  padding: 15.5px 16px;
+  border-radius: 4px;
+  background-color: #8dd3bb;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17.07px;
+  color: #112211;
+
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+
+  transition: scale 0.1s ease, background-color 0.2s ease;
+}
+
+.viewAllBtn:hover {
+  background-color: rgb(169, 236, 212);
+}
+
+.viewAllBtn:active {
+  scale: 0.9;
+}
+
+.imagesPreviewerComponent {
+  display: none !important;
+}
+
+@media (max-width: 1150px) {
+  .imagesGrid {
+    flex-direction: column;
+  }
+
+  .imagesGrid {
+    height: auto;
+  }
+
+  .mainImage,
+  .otherImagesContainer {
+    max-height: 371px;
+    min-height: 371px;
+  }
+}
+
+@media (max-width: 930px) {
+  .hotelNameContainer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 590px) {
+  .main {
+    margin-top: 120px;
+    margin-bottom: 0;
+    padding: 0;
+  }
+
+  .mainGrid {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 20px;
+  }
+
+  .headerGrid {
+    margin-bottom: 0;
+    padding: 0 5vw;
+  }
+
+  .hotelNameContainer {
+    margin-bottom: 11.09px;
+
+    gap: 6px;
+  }
+
+  .hotelName {
+    max-width: 100%;
+
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 23px;
+  }
+
+  [dir="rtl"] .hotelName {
+    font-size: 17px;
+  }
+
+  .hotelNameContainer > *:last-child {
+    font-size: 9.21px;
+    font-weight: 500;
+    line-height: 11.23px;
+  }
+
+  .hotelNameContainer > *:last-child > *:first-child {
+    gap: 0;
+  }
+
+  .hotelNameContainer > *:last-child img {
+    width: 12.28px;
+    height: 12.28px;
+  }
+
+  .location {
+    font-size: 11.64px;
+    font-weight: 500;
+    line-height: 14.18px;
+
+    gap: 1.66px;
+  }
+
+  .location img {
+    width: 14.96px;
+    height: 14.96px;
+  }
+
+  .priceContainer {
+    text-align: right;
+  }
+
+  .imagesGrid {
+    display: none;
+  }
+
+  .mainImage,
+  .otherImagesContainer {
+    height: 337.7px;
+    max-height: 337.7px;
+  }
+
+  .viewAllBtn {
+    border-radius: 10px;
+
+    font-size: 12px;
+
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .imagesPreviewerComponent {
+    display: flex !important;
+  }
+
+  .numOfReviewsContainer {
+    margin-bottom: 0;
+
+    font-size: 7.93px;
+    font-weight: 500;
+    line-height: 9.67px;
+
+    gap: 2.64px;
+  }
+
+  .unknown🤔 {
+    width: 26.44px;
+    height: 21.15px;
+    border-radius: 2.64px;
+
+    font-size: 7.93px;
+    font-weight: 500;
+    line-height: 9.67px;
+  }
+
+  .right {
+    align-self: center;
+    justify-content: space-between;
+  }
+
+  .priceContainer {
+    margin-bottom: 8px;
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 12px;
+  }
+
+  .price {
+    font-size: 18px;
+    line-height: 23px;
+  }
+
+  .discountPrice {
+    margin-top: -3px;
+
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 12px;
+  }
+
+  [dir="rtl"] .discountPrice {
+    margin-top: 0;
+  }
+
+  .discountPrice .price {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 20px;
+    text-decoration: line-through;
+  }
+
+  .favBtn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .favBtn img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .bookNowBtn {
+    width: 108px !important;
+    min-width: 108px !important;
+    min-height: 36.28px !important;
+    border-radius: 4px !important;
+    padding: 0 !important;
+
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 17.07px !important;
+  }
+
+  .mainImage,
+  .otherImagesContainer {
+    max-height: 211px;
+    min-height: 211px;
+  }
+
+  .viewAllBtn {
+    padding: 11px 12px;
+
+    font-size: 11px;
+    line-height: 15px;
+
+    right: 15px;
+    bottom: 10px;
+  }
+}

@@ -1,0 +1,89 @@
+.main {
+  display: none;
+  width: 250px;
+  max-width: 50vw;
+  height: 100vh;
+  max-height: 100vh;
+  padding: 20px 13px;
+  background-color: #fff;
+
+  z-index: 9999;
+  position: fixed;
+  top: 0;
+  right: -50vw;
+
+  transition: right 0.4s ease;
+}
+
+.main.active {
+  right: 0;
+}
+
+.backdrop {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  background: #04040466;
+
+  z-index: 9998;
+  position: fixed;
+  left: 0;
+  top: 0;
+}
+
+.backdrop.active {
+  display: block;
+}
+
+html:has(.main.active) {
+  overflow: hidden;
+}
+
+.head {
+  margin-bottom: 20px;
+  padding: 0 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.closeBtnContainer {
+  display: block;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background-color: #e4e5e7bf;
+  backdrop-filter: blur(20px);
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: scale 0.1s ease;
+}
+
+.closeBtnContainer:active {
+  scale: 0.9;
+}
+
+.switchLangBtn {
+  padding: 0;
+}
+
+.switchLangBtn > * {
+  font-size: 9.33px !important;
+  font-weight: 600 !important;
+  line-height: 11.38px !important;
+}
+
+.main nav {
+  display: flex;
+}
+
+@media (max-width: 1150px) {
+  .main {
+    display: block;
+  }
+}

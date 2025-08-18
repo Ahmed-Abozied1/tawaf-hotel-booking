@@ -1,0 +1,218 @@
+/* HotelMap.module.css */
+
+.main {
+  width: 100%;
+}
+
+.container {
+  background: white;
+  border-radius: 16px;
+  padding: 0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e5e7eb;
+  overflow: hidden;
+}
+
+/* Map Container - Full Card */
+.mapContainer {
+  margin-bottom: 0;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+  border: none;
+  position: relative;
+  min-height: 400px;
+  width: 100%;
+}
+
+/* Google Maps Embed */
+.googleMap {
+  width: 100%;
+  height: 400px;
+  border-radius: 0;
+  display: block;
+}
+
+/* Map Actions */
+.mapActions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin-bottom: 0;
+}
+
+.openInGoogleMaps,
+.openInAppleMaps {
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.openInGoogleMaps {
+  background: #4285f4;
+  color: white;
+}
+
+.openInGoogleMaps:hover {
+  background: #3367d6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.4);
+}
+
+.openInAppleMaps {
+  background: #000;
+  color: white;
+}
+
+.openInAppleMaps:hover {
+  background: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Location Information */
+.locationInfo {
+  margin-bottom: 20px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+.locationDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.locationDetail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+.locationDetail span:first-child {
+  font-size: 1.1rem;
+}
+
+.coordinates {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #6b7280;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+.coordinatesLabel {
+  font-weight: 500;
+  color: #374151;
+}
+
+.coordinatesValue {
+  font-family: 'Courier New', monospace;
+  color: #059669;
+  background: #ecfdf5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* Distance Information */
+.distanceInfo {
+  padding: 20px;
+  background: #f0f9ff;
+  border-radius: 0;
+  border-left: 5px solid #3b82f6;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+.distanceTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #1e40af;
+  text-align: left;
+}
+
+.distanceValue {
+  font-size: 0.95rem;
+  color: #1e40af;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 0;
+  }
+  
+  .mapContainer {
+    min-height: 300px;
+  }
+  
+  .googleMap {
+    height: 300px;
+  }
+  
+  .mapActions {
+    gap: 12px;
+    padding: 16px;
+  }
+  
+  .openInGoogleMaps,
+  .openInAppleMaps {
+    padding: 10px 20px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0;
+  }
+  
+  .mapContainer {
+    min-height: 250px;
+  }
+  
+  .googleMap {
+    height: 250px;
+  }
+  
+  .locationInfo,
+  .distanceInfo {
+    padding: 16px;
+  }
+  
+  .mapActions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .openInGoogleMaps,
+  .openInAppleMaps {
+    justify-content: center;
+    padding: 10px 18px;
+  }
+} 

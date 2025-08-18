@@ -1,0 +1,42 @@
+.main {
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+}
+
+.main:not(:last-child) {
+  border-bottom: 0.5px solid rgba(17, 34, 17, 0.25);
+}
+
+.header {
+  margin-bottom: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #112211;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+[dir="rtl"] .title {
+  font-size: 15px;
+  line-height: 18px;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.toggleBtn {
+  cursor: pointer;
+  rotate: 180deg;
+}
+
+@media (max-width: 590px) {
+  .main {
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+}

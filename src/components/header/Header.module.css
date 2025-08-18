@@ -1,0 +1,161 @@
+.main {
+  height: 96px;
+  padding: 32px;
+
+  z-index: 9999;
+  position: absolute;
+  inset: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+/* RTL and LTR layout adjustments */
+.main.rtl {
+  direction: rtl;
+}
+
+.main.ltr {
+  direction: ltr;
+}
+
+/* Logo positioning */
+.logoLeft {
+  order: 1;
+}
+
+.logoRight {
+  order: 1;
+}
+
+/* Navigation positioning - always in center */
+.main nav {
+  order: 2;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* Actions positioning - always opposite to logo */
+.main.ltr > div:nth-of-type(3):not(.hamburgerIcon) {
+  order: 3;
+  margin-left: auto;
+}
+
+.main.rtl > div:nth-of-type(3):not(.hamburgerIcon) {
+  order: 3;
+  margin-right: auto;
+}
+
+/* Action space for balance */
+.actionSpace {
+  min-width: 60px;
+  order: 3;
+}
+
+/* Ensure proper spacing */
+.main.ltr .logoLeft {
+  margin-right: 20px;
+}
+
+.main.rtl .logoRight {
+  margin-left: 20px;
+}
+
+.main * {
+  color: #fff;
+}
+
+.main.scrolled {
+  height: 94px;
+  padding: 0 7.222vw;
+  background: white;
+
+  position: fixed;
+  inset: 0;
+  box-shadow: 0px 4px 16px 0px #1122110d;
+
+  transition-property: background, padding, height, box-shadow;
+  transition-duration: 0.3s, 0.2s, 0.2s, 0.2s;
+  transition-timing-function: ease;
+}
+
+.main.scrolled * {
+  color: #605b5b;
+}
+
+.responsiveLogo {
+  display: none;
+}
+
+.hamburgerIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: #f6f7f9;
+  cursor: pointer;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  transition: background 0.1s ease, scale 0.1s ease;
+}
+
+.hamburgerIcon:hover {
+  background-color: #e8e8e8;
+}
+
+.hamburgerIcon:active {
+  opacity: 0.6;
+}
+
+
+
+@media (max-width: 1150px) {
+  .main {
+    height: 51px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .logo {
+    display: none;
+  }
+
+  .responsiveLogo {
+    display: inline-block;
+  }
+
+  .hamburgerIcon {
+    display: flex;
+  }
+
+  /* Reset margins for mobile */
+  .main.ltr .logoLeft,
+  .main.rtl .logoRight {
+    margin: 0;
+  }
+
+  /* Mobile layout adjustments */
+  .main nav {
+    display: none;
+  }
+
+
+}
+
+@media (max-width: 590px) {
+  .main {
+    padding: 0;
+    inset: 22px 16px;
+  }
+
+  .main.scrolled {
+    padding: 0 16px;
+  }
+
+
+}

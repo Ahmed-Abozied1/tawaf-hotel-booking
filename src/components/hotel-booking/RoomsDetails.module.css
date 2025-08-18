@@ -1,0 +1,279 @@
+.roomsDetails {
+  min-width: 640px;
+  margin-bottom: 45px;
+  padding: 32px 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0px 4px 16px 0px #1122110d;
+}
+
+.disabled {
+  display: none;
+}
+
+.roomStyle {
+  margin-bottom: 24px;
+
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30.31px;
+  color: #112211;
+}
+
+.numbersContainer {
+  margin-bottom: 40px;
+  padding: 32px;
+  border-radius: 8px;
+  border: 0.5px solid #8dd3bb;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.roomsNumberContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 55px;
+}
+
+.roomsNumberLabel {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 21.94px;
+  color: #112211;
+}
+
+[dir="rtl"] .roomsNumberLabel {
+  font-size: 15px;
+}
+
+.roomsNumber {
+  width: 120px;
+
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22.73px;
+  color: #112211;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.decrement,
+.increment {
+  width: 32px;
+  height: 32px;
+  border-radius: 3.2px;
+  border: 0.8px solid #8dd3bb;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: background-color 0.1s ease, scale 0.1s ease;
+}
+
+.decrement:hover,
+.increment:hover {
+  background-color: #8dd3ba1d;
+}
+
+.decrement:active,
+.increment:active {
+  scale: 0.9;
+}
+
+.costContainer {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 17.07px;
+  color: #c4990b;
+}
+
+.cost {
+  font-size: 24px;
+  line-height: 29.26px;
+}
+
+.checkDurationContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.checkInContainer,
+.checkOutContainer {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17.07px;
+  color: rgba(17, 34, 17, 0.6);
+}
+
+[dir="rtl"] :where(.checkInContainer, .checkOutContainer) {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.checkInContainer > div,
+.checkOutContainer > div {
+  position: relative !important;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.checkInContainer > div > div,
+.checkOutContainer > div > div {
+  transform: translateX(0);
+}
+
+.checkInContainer > div > div:last-child {
+  right: unset !important;
+  left: 0 !important;
+}
+
+[dir="rtl"] .checkInContainer > div > div:last-child {
+  left: unset !important;
+  right: 0 !important;
+}
+
+.checkOutContainer > div > div:last-child {
+  left: unset !important;
+  right: 0 !important;
+}
+
+[dir="rtl"] .checkOutContainer > div > div:last-child {
+  right: unset !important;
+  left: 0 !important;
+}
+
+.checkInDate,
+.checkOutDate {
+  cursor: pointer;
+
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24.38px;
+  color: #112211;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[dir="rtl"] :where(.checkInDate, .checkOutDate) {
+  font-size: 16px;
+}
+
+@media (max-width: 1150px) {
+  .roomsDetails {
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 700px) {
+  .roomsDetails {
+    min-width: 250px;
+  }
+
+  .numbersContainer {
+    flex-direction: column;
+  }
+
+  .checkDurationContainer > img {
+    display: none;
+  }
+}
+
+@media (max-width: 590px) {
+  .roomsDetails {
+    margin-bottom: 16px;
+    padding: 13.5px 10.5px;
+  }
+
+  .numbersContainer {
+    padding: 16px 8px;
+    margin-bottom: 12px;
+
+    gap: 10px;
+  }
+
+  .roomsNumberLabel {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+
+  [dir="rtl"] .roomsNumberLabel {
+    font-size: 13px;
+  }
+
+  .roomsNumber {
+    width: 110px;
+
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .decrement,
+  .increment {
+    width: 34px;
+    height: 34px;
+    border-radius: 1.78px;
+  }
+
+  .decrement img,
+  .increment img {
+    width: 12px;
+    height: 12px;
+  }
+
+  .checkDurationContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  .checkInContainer,
+  .checkOutContainer {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 14px;
+  }
+
+  .checkInContainer > div,
+  .checkOutContainer > div {
+    gap: 4.39px;
+  }
+
+  .checkInDate,
+  .checkOutDate {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 15px;
+
+    gap: 4.39px;
+  }
+}
+
+@media (max-width: 500px) {
+  .roomsDetails {
+    min-width: 250px;
+    padding-bottom: 20px;
+  }
+
+  .checkInContainer,
+  .checkOutContainer {
+    align-items: center;
+  }
+}

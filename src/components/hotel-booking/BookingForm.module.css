@@ -1,0 +1,222 @@
+.main {
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0px 4px 16px 0px #1122110d;
+}
+
+.title {
+  margin-bottom: 32px;
+
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 25.26px;
+  color: #112211;
+}
+
+[dir="rtl"] .title {
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 18px;
+}
+
+.field {
+  height: 56px;
+  margin-top: 18px;
+  border-radius: 4px;
+  border: 1px solid #79747e;
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+}
+
+.field label {
+  padding: 0 4px;
+  background: #ffffff;
+
+  position: absolute;
+  left: 12px;
+  top: -8px;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17.07px;
+  color: #1c1b1f;
+}
+
+[dir="rtl"] .field label {
+  left: unset;
+  right: 12px;
+
+  font-size: 12px;
+}
+
+.field input,
+.field textarea {
+  height: 100%;
+  padding: 0 16px;
+  resize: none;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 17.07px;
+
+  flex-grow: 1;
+}
+
+.field input[type="tel"] {
+  padding-left: 10px;
+}
+
+[dir="rtl"] :where(.field input, .field textarea) {
+  text-align: right;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.field textarea {
+  padding-top: 19.5px;
+  padding-bottom: 19.5px;
+}
+
+.field:has(textarea) {
+  min-height: 107px;
+  margin-bottom: 18px;
+}
+
+.validHint {
+  font-size: 13px;
+  color: #ff0000;
+}
+
+[dir="rtl"] .validHint {
+  font-size: 11px;
+}
+
+.hint {
+  margin: 18px 0 40px;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #112211;
+}
+
+.privacy {
+  font-weight: 500;
+}
+
+.privacy:hover {
+  text-decoration: underline;
+}
+
+.bookBtn {
+  width: 100%;
+  height: 48px;
+  border-radius: 4px;
+  background: #f5bd03;
+
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 19.5px;
+  color: #112211;
+
+  transition: 0.15s ease;
+}
+
+.bookBtn:hover {
+  background: #112211;
+  color: #f5bd03;
+}
+
+.bookBtn:active {
+  scale: 1.02;
+}
+
+@media (max-width: 590px) {
+  .main {
+    padding: 10px;
+  }
+
+  .title {
+    margin-bottom: 24px;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 17.68px;
+  }
+
+  [dir="rtl"] .title {
+    font-size: 13px;
+  }
+
+  .field {
+    height: 48px;
+    margin-top: 12px;
+    border-radius: 4px;
+  }
+
+  .field label {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 17.07px;
+  }
+
+  [dir="rtl"] .field label {
+    font-size: 10px;
+  }
+
+  .field input,
+  .field textarea {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 17.07px;
+  }
+
+  [dir="rtl"] :where(.field input, .field textarea) {
+    font-size: 11px;
+  }
+
+  .field:has(textarea) {
+    margin-bottom: 12px;
+  }
+
+  .validHint {
+    font-size: 12px;
+    color: #ff0000;
+  }
+
+  [dir="rtl"] .validHint {
+    font-size: 10px;
+  }
+
+  .hint {
+    margin: 12px 0 26px;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 17.07px;
+  }
+
+  [dir="rtl"] .hint {
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 19px;
+  }
+
+  .privacy {
+    font-weight: 500;
+  }
+
+  .bookBtn {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 19.5px;
+  }
+}

@@ -1,0 +1,180 @@
+@import './hotels-poppins.css';
+
+.main {
+  margin-top: 135px;
+}
+
+.bookingSection {
+  margin-bottom: 32px;
+  padding: 20px 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0px 4px 16px 0px #1122110d;
+  position: relative;
+  z-index: 1000;
+}
+
+.topFilters {
+  margin-bottom: 32px;
+  padding: 32px 24px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0px 4px 16px 0px #1122110d;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topFiltersSearchBtn {
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 12px;
+  background: #f59e0b;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.topFiltersSearchBtn:hover {
+  background: #d97706;
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+}
+
+.topFiltersSearchBtn span {
+  display: none;
+
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 17.9px;
+  color: #112211;
+}
+
+.body {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hotelResultsContainer {
+  padding-left: 24.5px;
+  border-left: 0.5px solid rgba(17, 34, 17, 0.25);
+
+  flex-grow: 1;
+}
+
+[dir="rtl"] .hotelResultsContainer {
+  border: none;
+  padding: 0;
+  padding-right: 24.5px;
+  border-right: 0.5px solid rgba(17, 34, 17, 0.25);
+}
+
+.resultsHeader {
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.sideFiltersOpener {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  transition: scale 0.1s ease;
+}
+
+.sideFiltersOpener:active {
+  scale: 0.9;
+}
+
+@media (max-width: 1300px) {
+  .main {
+    padding: 0 4vw;
+  }
+}
+
+@media (max-width: 1400px) {
+  .sideFiltersOpener {
+    display: flex;
+  }
+
+  .hotelResultsContainer,
+  [dir="rtl"] .hotelResultsContainer {
+    padding: 0;
+    border: none;
+  }
+}
+
+@media (max-width: 930px) {
+  .topFilters {
+    flex-direction: column;
+  }
+
+  .topFiltersSearchBtn {
+    width: fit-content;
+    padding: 0 20px;
+
+    align-self: flex-end;
+  }
+
+  .topFiltersSearchBtn span {
+    display: block;
+  }
+}
+
+@media (max-width: 590px) {
+  .main {
+    margin-top: 110px;
+  }
+
+  .topFilters {
+    margin-bottom: 16px;
+    padding: 24px 12.6px 14.7px 12.6px;
+    border-radius: 10.49px;
+  }
+
+  .topFiltersSearchBtn {
+    width: 100%;
+    height: 40px;
+
+    gap: 4.2px;
+  }
+
+  .topFiltersSearchBtn span {
+    font-size: 14.69px;
+    font-weight: 500;
+    line-height: 17.9px;
+  }
+
+  .topFiltersSearchBtn img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .resultsHeader {
+    margin-bottom: 8px;
+  }
+
+  .sideFiltersOpener {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sideFiltersOpener img {
+    width: 18px;
+    height: 18px;
+  }
+}

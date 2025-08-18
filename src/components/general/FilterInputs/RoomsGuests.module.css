@@ -1,0 +1,248 @@
+.main {
+  min-width: 210px;
+  border-radius: 4px;
+  border: 1px solid #79747e;
+  cursor: pointer;
+
+  position: relative;
+
+  color: #1c1b1f;
+
+  flex-grow: 1;
+}
+
+.main > *,
+.labelContainer {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.labelContainer {
+  padding: 16px 12px;
+}
+
+.main label {
+  padding: 0 4px;
+  background-color: white;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17.07px;
+
+  position: absolute;
+  top: 0;
+  left: 12px;
+  transform: translateY(-50%);
+}
+
+[dir="rtl"] .main label {
+  left: unset;
+  right: 12px;
+
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.main .input {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19.5px;
+
+  flex-grow: 1;
+}
+
+[dir="rtl"] .main .input {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+}
+
+.dropdown {
+  width: 100%;
+  min-width: 300px;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  cursor: initial;
+
+  z-index: 99;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.dropdownField {
+  padding: 5px;
+
+  font-weight: 500;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[dir="rtl"] .dropdownLabel {
+  font-size: 14px;
+}
+
+.numberControl {
+  min-width: 140px;
+  height: 46px;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[dir="rtl"] .numberControl {
+  font-size: 17px;
+}
+
+.changeNumber {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: background 0.1s ease;
+}
+
+.changeNumber:hover {
+  background-color: #f2f2f2;
+}
+
+.changeNumber:active {
+  background: transparent;
+}
+
+.doneBtn {
+  margin-top: 20px;
+  border-radius: 8px !important;
+  background: transparent !important;
+  border: 1px solid #f5bd03;
+
+  color: #4a3900 !important;
+
+  transition: background 0.1s ease, color 0.1s ease;
+}
+
+.doneBtn:hover {
+  background: #f5bd03 !important;
+  color: white !important;
+}
+
+@media (max-width: 590px) {
+  .main {
+    min-width: 0;
+    border: none;
+    flex: 1 0 45%;
+  }
+
+  .labelContainer {
+    padding: 14px 0 0;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14.63px;
+  }
+
+  .main > * {
+    gap: 10px;
+  }
+
+  .main img {
+    width: 12px;
+    height: 12px;
+  }
+
+  .main label {
+    padding: 0;
+    left: 0;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14.63px;
+    color: #1c1b1f;
+  }
+
+  [dir="rtl"] .main label {
+    left: unset;
+    right: 0;
+
+    font-size: 10px;
+    line-height: 12.5px;
+  }
+
+  .main .input {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14.63px;
+    white-space: wrap;
+  }
+
+  [dir="rtl"] .main .input {
+    font-size: 10px;
+  }
+
+  .dropdown {
+    min-width: 250px;
+    padding: 13px;
+
+    left: unset;
+    right: 5px;
+    transform: translateX(0);
+  }
+
+  [dir="rtl"] .dropdown {
+    left: 5px;
+    right: unset;
+  }
+
+  .dropdownLabel {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+
+  [dir="rtl"] .dropdownLabel {
+    font-size: 13px;
+  }
+
+  .numberControl {
+    min-width: 110px;
+    height: 35px;
+  }
+
+  .changeNumber {
+    min-width: 34px;
+    height: 34px;
+  }
+
+  .doneBtn {
+    max-width: 90%;
+    margin: 10px auto 0;
+  }
+
+  [dir="rtl"] .doneBtn {
+    font-size: 12px;
+  }
+}

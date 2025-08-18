@@ -1,0 +1,270 @@
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  background: #fafbfc;
+  font-family: 'Poppins', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[dir="rtl"] body {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+body:has(.home-page) {
+  background: white;
+}
+
+body:has(.hotel-booking-page, .terms-page, .about-page) {
+  background: #fafafa;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+
+  scroll-behavior: smooth;
+  scroll-margin: 100px;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: #00000000;
+}
+
+main {
+  min-height: 400px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: 'Poppins', sans-serif !important;
+  outline: none;
+  border: none;
+  background: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+section {
+  padding: 0 7.222vw;
+  margin-bottom: 80px;
+}
+
+.whatsapp-floating-icon {
+  z-index: 999;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-hotel-details {
+  padding: 0 7.222vw;
+  margin: 135px 0 80px;
+}
+
+@media (max-width: 590px) {
+  section {
+    margin-bottom: 16px;
+  }
+
+  section,
+  .loading-hotel-details {
+    padding: 0 5vw;
+  }
+}
+
+/* ********** Calendar Specific ************ */
+
+.react-calendar__tile--active {
+  color: white;
+  background-color: #f5bd03;
+  font-weight: 600;
+}
+
+.react-calendar__month-view__weekdays__weekday {
+  padding: 20px 10px 10px;
+  text-align: center;
+  color: #595959;
+}
+
+[dir="rtl"] .react-calendar__month-view__weekdays__weekday {
+  padding: 20px 0 10px;
+  font-size: 12px !important;
+}
+
+.react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+}
+
+.react-calendar__navigation {
+  padding: 10px 0 15px;
+
+  display: flex;
+  align-items: center;
+}
+
+.react-calendar__navigation__label {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.react-calendar__navigation__next2-button,
+.react-calendar__navigation__prev2-button {
+  display: none;
+}
+
+.react-calendar__navigation__next-button,
+.react-calendar__navigation__prev-button {
+  padding: 0 15px;
+  font-size: 30px;
+
+  transition: transform 0.1s ease;
+}
+
+.react-calendar__navigation__next-button:hover {
+  transform: translateX(3px);
+}
+
+.react-calendar__navigation__prev-button:hover {
+  transform: translateX(-3px);
+}
+
+@media (max-width: 590px) {
+  .react-calendar__month-view__weekdays__weekday {
+    padding: 7px 3px 3px;
+    font-size: 12px !important;
+  }
+
+  [dir="rtl"] .react-calendar__month-view__weekdays__weekday {
+    padding: 10px 0 5px;
+    font-size: 10px !important;
+  }
+
+  .react-calendar__navigation {
+    padding: 3.5px 0 6px;
+  }
+
+  .react-calendar__navigation__label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+  }
+
+  .react-calendar__navigation__next2-button,
+  .react-calendar__navigation__prev2-button {
+    display: none;
+  }
+
+  .react-calendar__navigation__next-button,
+  .react-calendar__navigation__prev-button {
+    padding: 0 6px;
+    font-size: 23px;
+  }
+
+  .react-calendar__navigation__next-button:hover {
+    transform: translateX(2px);
+  }
+
+  .react-calendar__navigation__prev-button:hover {
+    transform: translateX(-2px);
+  }
+}
+
+/* Poppins Font Optimizations */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+[dir="rtl"] * {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Improve Poppins readability */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+[dir="rtl"] h1, 
+[dir="rtl"] h4, 
+[dir="rtl"] h5, 
+[dir="rtl"] h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+p, span, div {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+[dir="rtl"] p, 
+[dir="rtl"] span, 
+[dir="rtl"] div {
+  font-family: 'Poppins', sans-serif;
+}
+
+button {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+}
+
+[dir="rtl"] button {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Override for language switcher - always use Poppins */
+.langText,
+[dir="rtl"] .langText,
+.langSwitcher .langText,
+[dir="rtl"] .langSwitcher .langText,
+.langSwitcher span,
+[dir="rtl"] .langSwitcher span,
+.langSwitcher *:not(.globeIcon),
+[dir="rtl"] .langSwitcher *:not(.globeIcon) {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 400 !important;
+}
+
+/* Strong override for Arabic text in language switcher */
+[dir="rtl"] .langSwitcher,
+[dir="rtl"] .langSwitcher * {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Booking Section in Homepage */
+.booking-section {
+  margin-top: -80px;
+  position: relative;
+  z-index: 100;
+  padding: 0 32px;
+}
+
+@media (max-width: 590px) {
+  .booking-section {
+    margin-top: -35px;
+    padding: 0 16px;
+  }
+}

@@ -1,0 +1,23 @@
+.main {
+  position: relative;
+  min-width: 140px;
+  flex: 1;
+  z-index: 100000;
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 4px;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main {
+    min-width: auto;
+  }
+}

@@ -1,0 +1,32 @@
+.hotelsContainer {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 16px 0;
+
+  display: flex;
+}
+
+.hotelsContainer::-webkit-scrollbar {
+  display: none;
+}
+
+/* .hotelsContainer .hotelsBox {
+  min-width: calc(100% - 32px);
+  height: fit-content;
+  margin: 16px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 32px;
+} */
+
+@media (max-width: 590px) {
+  .main {
+    padding: 0;
+  }
+
+  .hotelsContainer {
+    padding: 10px 0;
+  }
+}

@@ -1,0 +1,198 @@
+.main {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin: 32px 24px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 16px 0;
+  position: relative;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #f5bd03, #f59e0b);
+  border-radius: 2px;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ratingNumber {
+  font-size: 36px;
+  font-weight: 800;
+  color: #f5bd03;
+  line-height: 1;
+}
+
+.ratingText {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.reviewCount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.countNumber {
+  font-size: 36px;
+  font-weight: 800;
+  color: #059669;
+  line-height: 1;
+}
+
+.countText {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Reviews List */
+.reviewsList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Form Toggle */
+.formToggle {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.toggleButton {
+  background: linear-gradient(135deg, #f5bd03 0%, #f59e0b 100%);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(245, 189, 3, 0.3);
+}
+
+.toggleButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 189, 3, 0.4);
+}
+
+.toggleButton:active {
+  transform: translateY(0);
+}
+
+/* RTL Support */
+[dir="rtl"] .stats {
+  flex-direction: row-reverse;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main {
+    margin: 24px 20px;
+    padding: 24px;
+    border-radius: 12px;
+  }
+  
+  .container {
+    gap: 20px;
+  }
+  
+  .title {
+    font-size: 24px;
+  }
+  
+  .stats {
+    gap: 30px;
+  }
+  
+  .ratingNumber,
+  .countNumber {
+    font-size: 32px;
+  }
+  
+  .formToggle {
+    padding: 16px 0;
+  }
+  
+  .toggleButton {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    margin: 20px 16px;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  
+  .container {
+    gap: 16px;
+  }
+  
+  .title {
+    font-size: 22px;
+  }
+  
+  .stats {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .ratingNumber,
+  .countNumber {
+    font-size: 28px;
+  }
+  
+  .formToggle {
+    padding: 12px 0;
+  }
+  
+  .toggleButton {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+}

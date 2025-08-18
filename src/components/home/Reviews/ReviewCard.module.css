@@ -1,0 +1,157 @@
+.main {
+  min-width: 425px;
+  padding: 24px;
+  margin: 0 20px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 2px 4px 16px 0px #1122111a, 15px 14px 0 #8dd3bb66;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  margin-bottom: 16px;
+
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30.31px;
+  color: #112211;
+}
+
+[dir="rtl"] .title {
+  font-family: var(--font-alexandria);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.content {
+  margin-bottom: 12px;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  color: #11221178;
+
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[dir="rtl"] .content {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.viewMore {
+  cursor: pointer;
+
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 17.68px;
+  color: #112211;
+
+  align-self: flex-end;
+}
+
+.ratingStars {
+  margin-bottom: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.name {
+  margin-bottom: 4px;
+
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 17.68px;
+  color: #112211;
+}
+
+[dir="rtl"] .name {
+  font-family: var(--font-alexandria);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.position {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14.63px;
+  color: #11221178;
+}
+
+[dir="rtl"] .position {
+  font-size: 10px;
+  font-weight: 400;
+}
+
+@media (max-width: 590px) {
+  .main {
+    width: 250px;
+    max-width: 250px;
+    min-width: 250px;
+    margin: 0 15px;
+    padding: 14.11px;
+  }
+
+  .title {
+    margin-bottom: 8px;
+
+    font-size: 14.11px;
+    font-weight: 700;
+    line-height: 17.82px;
+  }
+
+  [dir="rtl"] .title {
+    font-size: 12px;
+  }
+
+  .content {
+    margin-bottom: 9.41px;
+
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 12px;
+  }
+
+  [dir="rtl"] .content {
+    font-size: 8px;
+  }
+
+  .ratingStars {
+    margin-bottom: 11.76px;
+    gap: 7px;
+  }
+
+  .ratingStars img {
+    width: 14.11px;
+    height: 14.11px;
+  }
+
+  .name {
+    font-size: 8.23px;
+    font-weight: 700;
+    line-height: 10.39px;
+  }
+
+  [dir="rtl"] .name {
+    font-size: 7px;
+  }
+
+  .position {
+    font-size: 6px;
+    line-height: 10px;
+  }
+
+  [dir="rtl"] .position {
+    font-size: 5px;
+  }
+}

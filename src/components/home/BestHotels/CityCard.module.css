@@ -1,0 +1,177 @@
+.main {
+  position: relative;
+  height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Background image is now handled via inline style */
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  z-index: 1;
+}
+
+.content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px;
+  z-index: 2;
+  color: white;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  color: white;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.description {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  opacity: 0.9;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.info {
+  margin-bottom: 20px;
+}
+
+.hotelsCount {
+  background: rgba(245, 189, 3, 0.9);
+  color: #1f2937;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.exploreButton {
+  background: #f5bd03;
+  color: #1f2937;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: var(--font-poppins), sans-serif;
+  transition: all 0.2s ease;
+}
+
+.exploreButton:hover {
+  background: #e6aa02;
+  transform: translateX(4px);
+}
+
+.arrow {
+  transition: transform 0.2s ease;
+}
+
+.exploreButton:hover .arrow {
+  transform: translateX(2px);
+}
+
+/* RTL Support */
+[dir="rtl"] .exploreButton {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .exploreButton:hover {
+  transform: translateX(-4px);
+}
+
+[dir="rtl"] .exploreButton:hover .arrow {
+  transform: translateX(-2px) scaleX(-1);
+}
+
+[dir="rtl"] .arrow {
+  transform: scaleX(-1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main {
+    height: 280px;
+  }
+  
+  .content {
+    padding: 24px;
+  }
+  
+  .title {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  
+  .description {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  
+  .info {
+    margin-bottom: 16px;
+  }
+  
+  .hotelsCount {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+  
+  .exploreButton {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 590px) {
+  .main {
+    height: 240px;
+  }
+  
+  .content {
+    padding: 20px;
+  }
+  
+  .title {
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+  
+  .description {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  
+  .info {
+    margin-bottom: 14px;
+  }
+  
+  .hotelsCount {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}

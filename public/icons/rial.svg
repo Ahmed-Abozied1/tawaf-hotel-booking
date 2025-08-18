@@ -1,0 +1,9 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="scale(0.8) translate(1.5, 1.5)">
+    <!-- Circle background -->
+    <circle cx="8" cy="8" r="7.5" stroke="#f5bd03" stroke-width="0.8" fill="none"/>
+    
+    <!-- Rial symbol (﷼) -->
+    <text x="8" y="11" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="600" fill="#f5bd03">﷼</text>
+  </g>
+</svg>

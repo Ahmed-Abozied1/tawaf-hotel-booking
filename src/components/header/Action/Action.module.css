@@ -1,0 +1,88 @@
+.main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.favBtn {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17.07px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.favBtn,
+.favBtn img {
+  transition: 0.15s ease;
+}
+
+.favBtn:hover img {
+  scale: 1.2;
+}
+
+.favBtn:active img {
+  scale: 0.9;
+}
+
+[dir="rtl"] .favBtn {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.contactBtn {
+  width: 128px;
+  height: 48px;
+  border-radius: 8px;
+  background-color: #fff;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17.07px;
+  color: #112211;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: 0.15s ease;
+}
+
+.contactBtn:hover {
+  scale: 0.95;
+}
+
+.contactBtn:active {
+  scale: 0.9;
+}
+
+[dir="rtl"] .contactBtn {
+  font-size: 13px;
+}
+
+.main.dark .contactBtn {
+  background-color: #f5bd03;
+  color: #112211;
+}
+
+.main.dark .contactBtn:hover {
+  background: #121;
+  color: #f5bd03;
+}
+
+.main.dark .contactBtn:active {
+  scale: 0.9;
+}
+
+.main.dark .favBtn {
+  color: black;
+}
+
+@media (max-width: 1150px) {
+  .main {
+    display: none;
+  }
+}

@@ -1,0 +1,182 @@
+.main {
+  padding: 16px 0;
+
+  display: flex;
+}
+
+.main:not(:last-child) {
+  border-bottom: 0.5px solid rgba(17, 34, 17, 0.25);
+}
+
+.imageContainer {
+  min-width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  margin-right: 16px;
+
+  overflow: hidden;
+  position: relative;
+}
+
+.imageContainer img {
+  object-fit: cover;
+}
+
+.roomDetail {
+  margin-right: 16px;
+
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19.5px;
+  color: #112211;
+
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+}
+
+.costContainer {
+  min-width: fit-content;
+  margin-right: 64px;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17.07px;
+  color: #112211;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[dir="rtl"] .costContainer {
+  margin: 0;
+  margin-left: 64px;
+}
+
+.cost {
+  font-size: 24px;
+  line-height: 29.26px;
+}
+
+@media (max-width: 1150px) {
+  .roomDetail span {
+    display: none;
+  }
+}
+
+@media (max-width: 930px) {
+  .costContainer {
+    margin-right: 30px;
+  }
+}
+
+@media (max-width: 700px) {
+  .main {
+    border-radius: 10px;
+    border: 1px solid rgba(17, 34, 17, 0.1);
+
+    max-width: calc(50% - 8px);
+    flex: 1 0 45%;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .main > * {
+    margin-right: 0;
+  }
+
+  .imageContainer {
+    width: 93%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 14px;
+  }
+
+  .roomDetail {
+    max-width: 90%;
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .roomDetail span {
+    display: inline;
+  }
+}
+
+@media (max-width: 590px) {
+  .main {
+    height: 34px;
+    max-height: 34px;
+    min-height: 34px;
+    margin-bottom: 4px;
+    border: none;
+    padding: 0;
+
+    max-width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .main:not(:last-child) {
+    border-bottom: 0;
+  }
+
+  .imageContainer {
+    max-width: 34px;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 2.83px;
+    margin-bottom: 0;
+    margin-right: 0;
+  }
+
+  .roomDetail {
+    margin-right: 0;
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 14.63px;
+
+    align-items: flex-start;
+  }
+
+  .costContainer {
+    margin-right: 2px;
+
+    font-size: 6.48px;
+    font-weight: 600;
+    line-height: 7.89px;
+  }
+
+  [dir="rtl"] .costContainer {
+    margin: 0;
+    margin-left: 2px;
+  }
+
+  .cost {
+    font-size: 11.1px;
+    font-weight: 600;
+    line-height: 13.53px;
+  }
+
+  .bookNowBtn {
+    width: 73px !important;
+    max-width: 73px !important;
+    min-width: 73px !important;
+    min-height: 23.36px !important;
+    padding: 0 !important;
+    border-radius: 1.95px !important;
+
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 12.19px !important;
+  }
+}

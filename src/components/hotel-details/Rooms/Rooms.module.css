@@ -1,0 +1,32 @@
+.main {
+  margin-top: 64px;
+  margin-bottom: 0;
+}
+
+.grid {
+  padding-top: 64px;
+  border-top: 1px solid #112211;
+}
+
+.title {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 700px) {
+  .roomsRowsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 590px) {
+  .main {
+    margin-top: 16px;
+  }
+
+  .grid {
+    padding-top: 10px;
+    border: none;
+  }
+}

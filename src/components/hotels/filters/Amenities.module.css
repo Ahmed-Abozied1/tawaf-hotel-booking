@@ -1,0 +1,40 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* .amenityField {
+  display: flex;
+  align-items: center;
+  gap: 10.25px;
+} */
+
+.amenityField input {
+  display: none;
+}
+
+.amenityField label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17.07px;
+  color: #112211;
+
+  display: flex;
+  align-items: center;
+  gap: 10.25px;
+}
+
+[dir="rtl"] .amenityField label {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* .moreAmenities {
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 17.07px;
+  color: #9c832e;
+} */

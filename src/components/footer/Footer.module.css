@@ -1,0 +1,207 @@
+.main {
+  margin-top: 80px;
+  background: #feeaa9;
+  color: #2d3748;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 32px 0;
+}
+
+.footerContent {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+/* Company Section */
+.companySection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.logoLink {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.logo {
+  filter: none;
+}
+
+.companyDescription {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4a5568;
+  margin: 0;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.socialLink svg {
+  color: #4a5568;
+  width: 28px;
+  height: 28px;
+}
+
+/* Links Sections */
+.linksSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 16px 0;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.linksList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footerLink {
+  font-size: 14px;
+  color: #4a5568;
+  text-decoration: none;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+
+
+/* Bottom Bar */
+.bottomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.copyright {
+  font-size: 14px;
+  color: #718096;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.legalLinks {
+  display: flex;
+  gap: 24px;
+}
+
+.legalLink {
+  font-size: 14px;
+  color: #4a5568;
+  text-decoration: none;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footerContent {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  
+  .companySection {
+    grid-column: 1 / -1;
+  }
+  
+  .bottomBar {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .legalLinks {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 590px) {
+  .container {
+    padding: 40px 16px 0;
+  }
+  
+  .footerContent {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  
+  .companySection {
+    grid-column: auto;
+    text-align: center;
+  }
+  
+  .socials {
+    justify-content: center;
+  }
+  
+  .sectionTitle {
+    font-size: 15px;
+  }
+  
+  .footerLink,
+  .contactItem {
+    font-size: 13px;
+  }
+  
+  .copyright,
+  .legalLink {
+    font-size: 12px;
+  }
+  
+  .bottomBar {
+    padding: 20px 0;
+  }
+  
+  .legalLinks {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* RTL Support */
+[dir="rtl"] .footerContent {
+  direction: rtl;
+}
+
+[dir="rtl"] .contactItem {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .bottomBar {
+  flex-direction: row-reverse;
+}
+
+@media (max-width: 768px) {
+  [dir="rtl"] .bottomBar {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,13 @@
+.main {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 25.26px;
+  color: #112211;
+}
+
+@media (max-width: 590px) {
+  .main {
+    font-size: 12px;
+    line-height: 15.16px;
+  }
+}

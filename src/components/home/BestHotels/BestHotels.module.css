@@ -1,0 +1,59 @@
+.main {
+  padding: 80px 0;
+}
+
+.grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.header {
+  text-align: left;
+  margin-bottom: 48px;
+}
+
+/* RTL Support */
+[dir="rtl"] .header {
+  text-align: right;
+}
+
+.citiesContainer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 60px 0;
+  }
+  
+  .grid {
+    padding: 0 16px;
+  }
+  
+  .header {
+    margin-bottom: 32px;
+  }
+  
+  .citiesContainer {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 590px) {
+  .main {
+    padding: 40px 0;
+  }
+  
+  .header {
+    margin-bottom: 24px;
+  }
+  
+  .citiesContainer {
+    gap: 20px;
+  }
+}

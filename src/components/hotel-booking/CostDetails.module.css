@@ -1,0 +1,249 @@
+.main {
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0px 4px 16px 0px #1122110d;
+
+  flex: 2 0 35%;
+}
+
+.hotelNameAndRating {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 0.5px solid rgba(17, 34, 17, 0.25);
+
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.imageContainer {
+  width: 121px;
+  height: 120px;
+  border-radius: 12px;
+
+  overflow: hidden;
+  position: relative;
+}
+
+.imageContainer img {
+  object-fit: cover;
+}
+
+.hotelName {
+  margin-bottom: 4px;
+
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19.5px;
+  color: rgba(17, 34, 17, 0.75);
+}
+
+[dir="rtl"] .hotelName {
+  font-size: 13px;
+}
+
+.hotelRooms {
+  margin-bottom: 16px;
+
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24.38px;
+  color: #112211;
+}
+
+[dir="rtl"] .hotelRooms {
+  font-size: 17px;
+}
+
+.ratingContainer {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14.63px;
+  color: #112211;
+
+  display: flex;
+  align-items: center;
+}
+
+.rating {
+  width: 40px;
+  height: 32px;
+  margin-right: 8px;
+  border-radius: 4px;
+  border: 1px solid #8dd3bb;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14.63px;
+  color: #112211;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[dir="rtl"] .rating {
+  margin-right: 0;
+  margin-left: 8px;
+}
+
+/* .protect {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 0.5px solid rgba(17, 34, 17, 0.25);
+
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19.5px;
+  color: #112211;
+} */
+
+.priceDetails {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 0.5px solid rgba(17, 34, 17, 0.25);
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.priceTitle {
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20.21px;
+  letter-spacing: 0.5px;
+  color: #112211;
+}
+
+[dir="rtl"] .priceTitle {
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 15px;
+}
+
+.priceDetPiece,
+.totalCost {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19.5px;
+  color: #112211;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[dir="rtl"] :where(.priceDetPiece, .totalCost) {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cost {
+  font-weight: 600;
+}
+
+@media (max-width: 590px) {
+  .main {
+    padding: 10px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0px 4px 16px 0px #1122110d;
+
+    flex: 2 0 35%;
+  }
+
+  .hotelNameAndRating {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+
+    gap: 15.8px;
+  }
+
+  .imageContainer {
+    width: 80px;
+    height: 63px;
+    border-radius: 7.9px;
+  }
+
+  .hotelName {
+    margin-bottom: 2.63px;
+
+    font-size: 10.53px;
+    font-weight: 500;
+    line-height: 12.84px;
+  }
+
+  [dir="rtl"] .hotelName {
+    font-size: 9px;
+  }
+
+  .hotelRooms {
+    margin-bottom: 10.53px;
+
+    font-size: 13.17px;
+    font-weight: 600;
+    line-height: 16.05px;
+  }
+
+  [dir="rtl"] .hotelRooms {
+    font-size: 12px;
+  }
+
+  .ratingContainer {
+    font-size: 7.9px;
+    font-weight: 500;
+    line-height: 9.63px;
+  }
+
+  .rating {
+    width: 26.33px;
+    height: 21.07px;
+    margin-right: 5.27px;
+    border-radius: 2.63px;
+
+    font-size: 7.9px;
+    font-weight: 500;
+    line-height: 9.63px;
+  }
+
+  [dir="rtl"] .rating {
+    margin-right: 0;
+    margin-left: 5.27px;
+  }
+
+  .priceDetails {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+
+    gap: 4px;
+  }
+
+  .priceTitle {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 13.89px;
+  }
+
+  [dir="rtl"] .priceTitle {
+    font-size: 10px;
+  }
+
+  .priceDetPiece,
+  .totalCost {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 13.41px;
+  }
+
+  [dir="rtl"] :where(.priceDetPiece, .totalCost) {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 500px) {
+  .ratingContainer b {
+    display: none;
+  }
+}

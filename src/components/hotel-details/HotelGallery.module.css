@@ -1,0 +1,335 @@
+/* Gallery Container */
+.galleryContainer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: #000;
+}
+
+/* Main Image Wrapper */
+.mainImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.mainImage {
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.mainImage:hover {
+  transform: scale(1.02);
+}
+
+/* Navigation Arrows */
+.navArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 20;
+  color: #374151;
+  backdrop-filter: blur(10px);
+}
+
+.navArrow:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.prevArrow {
+  left: 20px;
+}
+
+.nextArrow {
+  right: 20px;
+}
+
+/* Image Counter */
+.imageCounter {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  z-index: 20;
+}
+
+.counterText {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Fullscreen Button */
+.fullscreenButton {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+}
+
+.fullscreenButton:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: scale(1.1);
+}
+
+/* Thumbnails Container */
+.thumbnailsContainer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  padding: 20px;
+  z-index: 15;
+}
+
+.thumbnailsWrapper {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.thumbnailsWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+/* Thumbnail Items */
+.thumbnailItem {
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+
+.thumbnailItem:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.thumbnailItem.active {
+  border-color: #3b82f6;
+  transform: translateY(-4px);
+}
+
+.thumbnailImageWrapper {
+  position: relative;
+  width: 80px;
+  height: 60px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.thumbnailImage {
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.thumbnailItem:hover .thumbnailImage {
+  transform: scale(1.1);
+}
+
+/* Active Indicator */
+.activeIndicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #3b82f6;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+/* Loading States */
+.loadingWrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+}
+
+.loadingContent {
+  text-align: center;
+  color: #6b7280;
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e5e7eb;
+  border-top: 3px solid #f5bd03;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Placeholder States */
+.placeholderOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholderContent {
+  text-align: center;
+  color: #6b7280;
+}
+
+.placeholderIcon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.placeholderContent p {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navArrow {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .prevArrow {
+    left: 16px;
+  }
+  
+  .nextArrow {
+    right: 16px;
+  }
+  
+  .imageCounter {
+    bottom: 16px;
+    right: 16px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .fullscreenButton {
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+  }
+  
+  .thumbnailsContainer {
+    padding: 16px;
+  }
+  
+  .thumbnailImageWrapper {
+    width: 70px;
+    height: 52px;
+  }
+  
+  .thumbnailsWrapper {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navArrow {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .prevArrow {
+    left: 12px;
+  }
+  
+  .nextArrow {
+    right: 12px;
+  }
+  
+  .imageCounter {
+    bottom: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+  }
+  
+  .fullscreenButton {
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+  }
+  
+  .thumbnailsContainer {
+    padding: 12px;
+  }
+  
+  .thumbnailImageWrapper {
+    width: 60px;
+    height: 45px;
+  }
+  
+  .thumbnailsWrapper {
+    gap: 8px;
+  }
+} 

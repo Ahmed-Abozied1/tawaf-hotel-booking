@@ -1,0 +1,23 @@
+.reviewsContainer {
+  max-width: 100%;
+  padding: 10px 0 20px 0;
+  transform: translateY(8px);
+
+  overflow: auto;
+
+  display: flex;
+}
+
+.reviewsContainer::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 590px) {
+  .main {
+    padding: 0;
+  }
+
+  .reviewsContainer {
+    padding: 5px 0 20px;
+  }
+}

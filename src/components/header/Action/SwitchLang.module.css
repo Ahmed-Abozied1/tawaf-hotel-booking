@@ -1,0 +1,86 @@
+.main {
+  width: fit-content;
+  height: fit-content;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  transition: scale 0.1s ease;
+}
+
+/* When used in navigation */
+.main.langSwitcher {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.main:hover {
+  scale: 0.95;
+}
+
+.main:active {
+  scale: 0.9;
+}
+
+/* Globe icon */
+.globeIcon {
+  opacity: 0.9;
+  transition: opacity 0.15s ease;
+  filter: brightness(1);
+}
+
+.main:hover .globeIcon {
+  opacity: 1;
+  filter: brightness(1.1);
+}
+
+/* Language text - Force Poppins for ALL text */
+.langText {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17.07px;
+  color: inherit;
+  font-family: var(--font-poppins) !important;
+}
+
+/* Override any RTL font settings - keep Poppins */
+[dir="rtl"] .langText,
+.langText[lang="ar"],
+.langText:lang(ar) {
+  font-family: var(--font-poppins) !important;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Legacy styles for Action component usage */
+.langShort {
+  padding: 7px 9px;
+  border-radius: 7px;
+  background-color: #121 !important;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17.07px;
+  color: white !important;
+}
+
+[dir="rtl"] .langShort {
+  font-size: 13px;
+}
+
+.langArabicNotation {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17.07px;
+  color: #121 !important;
+
+  font-family: var(--font-poppins), sans-serif;
+}
+
+[dir="rtl"] .langArabicNotation {
+  font-size: 13px;
+}

@@ -1,0 +1,60 @@
+/* Hotels Page Poppins Font Override */
+.hotels-page *,
+.hotels-page *::before,
+.hotels-page *::after {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Specific overrides for hotels page components */
+.sideFilters *,
+.sideFilters *::before,
+.sideFilters *::after {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.filtersTitle,
+[dir="rtl"] .filtersTitle {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.accordion .title,
+[dir="rtl"] .accordion .title {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.priceSlider *,
+.priceSlider *::before,
+.priceSlider *::after {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.hotelCard *,
+.hotelCard *::before,
+.hotelCard *::after {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Force Poppins on all text elements */
+.hotels-page h1,
+.hotels-page h2,
+.hotels-page h3,
+.hotels-page h4,
+.hotels-page h5,
+.hotels-page h6,
+.hotels-page p,
+.hotels-page span,
+.hotels-page div,
+.hotels-page button,
+.hotels-page input,
+.hotels-page select,
+.hotels-page textarea,
+.hotels-page label {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* RTL support */
+[dir="rtl"] .hotels-page *,
+[dir="rtl"] .hotels-page *::before,
+[dir="rtl"] .hotels-page *::after {
+  font-family: 'Poppins', sans-serif !important;
+} 

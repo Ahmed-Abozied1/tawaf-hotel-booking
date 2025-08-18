@@ -1,0 +1,287 @@
+/* RoomTypes.module.css */
+
+.main {
+  width: 100%;
+}
+
+.container {
+  width: 100%;
+}
+
+.roomsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Room Card - Simple Design */
+.roomCard {
+  display: flex;
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+  gap: 24px;
+}
+
+.roomCard:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Room Info - Left Side */
+.roomInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.roomHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.roomName {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #1f2937;
+  margin: 0;
+  flex: 1;
+}
+
+.roomCapacity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fef3c7;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #92400e;
+}
+
+.capacityIcon {
+  font-size: 1rem;
+  filter: brightness(0) saturate(100%) invert(67%) sepia(51%) saturate(2878%) hue-rotate(359deg) brightness(89%) contrast(107%);
+}
+
+.capacityText {
+  font-weight: 400;
+}
+
+.roomDescription {
+  font-size: 1rem;
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 300;
+}
+
+.roomSpecs {
+  display: flex;
+  gap: 20px;
+}
+
+.spec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.specIcon {
+  font-size: 1rem;
+}
+
+.specText {
+  font-weight: 400;
+}
+
+.amenitiesPreview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.amenityTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.amenityTag:hover {
+  background: #f3f4f6;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.amenityIcon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.moreAmenities {
+  background: #f59e0b;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+/* Booking Section - Right Side */
+.bookingSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-width: 160px;
+  padding-left: 24px;
+  border-left: 1px solid #e5e7eb;
+}
+
+.priceInfo {
+  text-align: right;
+  margin-bottom: 16px;
+}
+
+.priceDisplay {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.currentPrice {
+  font-size: 2rem;
+  font-weight: 500;
+  color: #f59e0b;
+}
+
+.currency {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #f59e0b;
+}
+
+.originalPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.originalPriceText {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+.originalPriceCurrency {
+  font-size: 0.9rem;
+  color: #9ca3af;
+  font-weight: 300;
+}
+
+.perNight {
+  font-size: 0.9rem;
+  color: #6b7280;
+  font-weight: 300;
+}
+
+.bookButton {
+  background: #f59e0b;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 100px;
+  text-align: center;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bookButton:hover {
+  background: #d97706;
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+}
+
+.bookButton:active {
+  transform: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .roomCard {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .bookingSection {
+    align-items: stretch;
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 20px;
+  }
+
+  .priceInfo {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .bookButton {
+    width: 100%;
+  }
+
+  .roomHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .roomSpecs {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .roomCard {
+    padding: 16px;
+  }
+
+  .roomName {
+    font-size: 1.3rem;
+  }
+
+  .currentPrice {
+    font-size: 1.6rem;
+  }
+
+  .bookButton {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+  }
+} 

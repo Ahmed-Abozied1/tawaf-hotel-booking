@@ -1,0 +1,218 @@
+.main {
+  width: 440px;
+  max-width: 440px;
+  min-width: 440px;
+  height: 122px;
+  margin: 0 12px;
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0px 4px 16px 0px #1122110d;
+  cursor: pointer;
+
+  flex: 1 0 30%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  transition: scale 0.4s ease;
+}
+
+.main:hover {
+  scale: 0.98;
+}
+
+.body {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hotelImage {
+  min-width: 90px;
+  min-height: 90px;
+  border-radius: 8px;
+
+  overflow: hidden;
+  position: relative;
+}
+
+.hotelImage img {
+  object-fit: cover;
+}
+
+.hotelDetails {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hotelName {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 19.5px;
+  color: #131613;
+}
+
+[dir="rtl"] .hotelName {
+  font-size: 0.9rem;
+}
+
+.costPerNightContainer {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 12.19px;
+  color: #112211;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[dir="rtl"] .costPerNightContainer {
+  font-size: 9px;
+}
+
+.costPerNight {
+  font-size: 12.67px;
+  font-weight: 700;
+  line-height: 15.45px;
+  color: #c4990b;
+}
+
+[dir="rtl"] .costPerNight {
+  font-size: 11.5px;
+}
+
+.cost {
+  font-size: 21.73px;
+  font-weight: 700;
+  line-height: 26.48px;
+}
+
+[dir="rtl"] .cost {
+  font-size: 18px;
+}
+
+.discountPrice {
+  margin: -10px 0 0 0;
+
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 15.45px;
+  color: #c4580b;
+}
+
+[dir="rtl"] .discountPrice {
+  font-size: 10.5px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f5bd03;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+[dir="rtl"] .price {
+  font-size: 14px;
+}
+
+@media (max-width: 590px) {
+  .main {
+    width: 340px;
+    max-width: 340px;
+    min-width: 340px;
+    height: 96px;
+    margin: 0 7px;
+    padding: 12.6px;
+    border: 1px solid #f7e8e8;
+    box-shadow: 0px 3.15px 12.59px 0px #1122110d;
+
+    gap: 12.6px;
+  }
+
+  .hotelDetails {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6.3px;
+  }
+
+  .hotelImage {
+    min-width: 70.82px;
+    min-height: 70.82px;
+    border-radius: 6.3px;
+  }
+
+  .hotelName {
+    font-size: 12.59px;
+    font-weight: 600;
+    line-height: 15.35px;
+    color: #131613;
+  }
+
+  [dir="rtl"] .hotelName {
+    font-size: 12px;
+  }
+
+  .costPerNightContainer {
+    font-size: 7.87px;
+    font-weight: 500;
+    line-height: 9.59px;
+    color: #112211;
+
+    display: flex;
+    flex-direction: column;
+    align-self: flex-end;
+    gap: 3.15px;
+  }
+
+  [dir="rtl"] .costPerNightContainer {
+    font-size: 6.8px;
+  }
+
+  .costPerNight {
+    font-size: 9.97px;
+    font-weight: 700;
+    line-height: 12.16px;
+    color: #c4990b;
+  }
+
+  [dir="rtl"] .costPerNight {
+    font-size: 8.9px;
+  }
+
+  .cost {
+    font-size: 17.1px;
+    font-weight: 700;
+    line-height: 20.84px;
+  }
+
+  [dir="rtl"] .cost {
+    font-size: 15px;
+  }
+
+  .discountPrice {
+    margin: -5px 0 0 0;
+
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 14px;
+  }
+
+  [dir="rtl"] .discountPrice {
+    font-size: 8px;
+  }
+
+  .price {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  [dir="rtl"] .price {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,23 @@
+.main {
+  min-width: 150px;
+  max-height: fit-content;
+  padding: 15.5px 16px;
+  border-radius: 4px;
+  background: #f5bd03;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17.07px;
+  color: #112211;
+
+  transition: 0.15s ease;
+}
+
+.main:hover {
+  background: #121;
+  color: #f5bd03;
+}
+
+.main:active {
+  scale: 0.9;
+}

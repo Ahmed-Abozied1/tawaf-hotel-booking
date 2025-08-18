@@ -1,0 +1,81 @@
+.main {
+  margin-top: 150px;
+  margin-bottom: 200px;
+}
+
+.mainTitle {
+  margin-bottom: 34px;
+
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 29.26px;
+  color: #112211;
+}
+
+[dir="rtl"] .mainTitle {
+  font-size: 22px;
+}
+
+.subTitle {
+  margin-bottom: 16px;
+
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24.38px;
+  color: #112211;
+}
+
+[dir="rtl"] .subTitle {
+  font-size: 19px;
+}
+
+.content,
+.contactContent,
+.contentFooter {
+  margin-bottom: 34px;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: #112211;
+}
+
+[dir="rtl"] :where(.content, .contactContent, .contentFooter) {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 30px;
+}
+
+.contactContent {
+  margin-bottom: 10px;
+}
+
+:where(.content, .contactContent) a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.contentFooter {
+  font-weight: 500;
+}
+
+.content li {
+  margin-left: 20px;
+  margin-bottom: 16px;
+}
+
+.content li::marker {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+[dir="rtl"] .content li::marker {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+@media (max-width: 590px) {
+  .main {
+    margin-top: 140px;
+  }
+}

@@ -1,0 +1,77 @@
+.main {
+  margin: 10px 0;
+  padding: 17px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.title {
+  margin-bottom: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  flex-basis: 100%;
+}
+
+[dir="rtl"] .title {
+  font-size: 12px;
+}
+
+.main input {
+  min-height: 45px;
+  padding: 0 15px;
+  border-radius: 8px;
+  border: 0.5px solid rgba(0, 0, 0, 0.1);
+
+  font-size: 16px;
+  font-weight: 500;
+
+  max-width: calc(50% - 7.5px);
+  flex: 1 0 45%;
+}
+
+[dir="rtl"] .main input {
+  font-size: 14px;
+}
+
+.main input::placeholder {
+  font-size: 14px;
+}
+
+[dir="rtl"] .main input::placeholder {
+  font-size: 12px;
+}
+
+@media (max-width: 590px) {
+  .main {
+    margin: 10px 0;
+    padding: 8px 0;
+    gap: 8px;
+  }
+
+  .title {
+    margin-bottom: 6px;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14px;
+  }
+
+  [dir="rtl"] .title {
+    font-size: 11px;
+  }
+
+  [dir="rtl"] .main input {
+    font-size: 13px;
+  }
+
+  [dir="rtl"] .main input::placeholder {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,56 @@
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.navBtn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid #0000001c;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: scale 0.15s ease;
+}
+
+[dir="rtl"] .navBtn {
+  rotate: 180deg;
+}
+
+:where(.navBtn):hover {
+  opacity: 0.8;
+}
+
+:where(.navBtn):active {
+  opacity: 0.6;
+}
+
+.navBtn.active {
+  background-color: #f5bd03;
+}
+
+.navBtn.disabled {
+  pointer-events: none;
+}
+
+@media (max-width: 590px) {
+  .main {
+    gap: 10px;
+  }
+
+  .navBtn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navBtn img {
+    width: 18px;
+    height: 18px;
+  }
+}

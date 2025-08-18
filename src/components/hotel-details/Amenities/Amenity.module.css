@@ -1,0 +1,38 @@
+.main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.amenity {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19.5px;
+  color: #112211;
+}
+
+[dir="rtl"] .amenity {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+@media (max-width: 590px) {
+  .main {
+    gap: 6.3px;
+  }
+
+  .main img {
+    width: 19px;
+    height: 19px;
+  }
+
+  .amenity {
+    font-size: 12.59px;
+    font-weight: 500;
+    line-height: 15.35px;
+  }
+
+  [dir="rtl"] .amenity {
+    font-size: 11px;
+  }
+}

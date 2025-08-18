@@ -1,0 +1,165 @@
+.main {
+  width: 100vw;
+  height: 100vh;
+  padding: 0 0 30px;
+  background-color: white;
+  overflow: hidden;
+
+  z-index: 9999;
+  position: fixed;
+  top: 50vh;
+  left: 50vw;
+  translate: -50% -50%;
+  opacity: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+
+  animation: show 0.3s ease forwards;
+}
+
+.main img {
+  object-fit: cover;
+}
+
+.closeBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background-color: #f6f7f9;
+  cursor: pointer;
+
+  cursor: pointer;
+  z-index: 99;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: background 0.1s ease, scale 0.1s ease;
+}
+
+.closeBtn:hover {
+  background-color: #e8e8e8;
+}
+
+.closeBtn:active {
+  scale: 0.9;
+}
+
+html:has(.closeBtn) {
+  overflow: hidden;
+}
+
+.imagePreviewer,
+.imgContainer {
+  overflow: hidden;
+  position: relative;
+}
+
+.imagePreviewer {
+  width: 100%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+
+  flex-grow: 1;
+}
+
+.imagesGallery {
+  min-height: 120px;
+  max-height: 120px;
+  padding: 10px;
+  cursor: pointer;
+
+  overflow: auto;
+  flex-grow: 1;
+  display: flex;
+  gap: 20px;
+}
+
+.imagesGallery::-webkit-scrollbar {
+  height: 6px;
+}
+
+.imagesGallery::-webkit-scrollbar-thumb {
+  background-color: #b5b5b5;
+  border-radius: 10px;
+}
+
+.imagesGallery::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+  border-radius: 10px;
+}
+
+.imgContainer {
+  min-width: 120px;
+  border-radius: 15px;
+
+  transition: box-shadow 0.2s ease;
+}
+
+.imgContainer.active {
+  box-shadow: 0 0 0 5px #f5bd03;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 590px) {
+  .main {
+    width: 100%;
+    height: 343px;
+    padding: 0;
+
+    z-index: 3;
+    position: relative;
+    top: unset;
+    left: unset;
+    translate: 0 0;
+
+    gap: 8px;
+  }
+
+  .imagePreviewer {
+    width: calc(100% - 10vw);
+    margin: 0 5vw;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+
+  .imagesGallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .imagesGallery {
+    min-height: 64px;
+    max-height: 64px;
+    padding: 5px;
+
+    gap: 0;
+  }
+
+  .imgContainer {
+    min-width: 96px;
+    margin: 0 6px;
+    border-radius: 10px;
+  }
+
+  .imgContainer:first-child {
+    margin-left: 4vw;
+  }
+
+  .imgContainer.active {
+    box-shadow: 0 0 0 4px #f5bd03;
+  }
+}

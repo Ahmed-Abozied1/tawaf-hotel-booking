@@ -1,0 +1,73 @@
+.main {
+  margin-bottom: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.seeAllBtn {
+  min-width: 100px;
+  height: 35px;
+  border-radius: 5px;
+  background-color: #f5bd03;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 15px;
+  color: #112211;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: 0.15s ease;
+}
+
+.seeAllBtn:hover {
+  background-color: #112211;
+  color: #f5bd03;
+  scale: 0.95;
+}
+
+.seeAllBtn:active {
+  scale: 0.9;
+}
+
+[dir="rtl"] .seeAllBtn {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 590px) {
+  .main {
+    padding: 0 5vw;
+    margin-bottom: 14px;
+  }
+
+  .actions {
+    gap: 10px;
+  }
+
+  .seeAllBtn {
+    min-width: 62px;
+    height: 19px;
+    border-radius: 1.95px;
+
+    font-size: 8px;
+    font-weight: 600;
+    line-height: 9.75px;
+  }
+
+  [dir="rtl"] .seeAllBtn {
+    font-size: 7px;
+  }
+}

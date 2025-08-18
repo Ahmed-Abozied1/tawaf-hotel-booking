@@ -1,0 +1,134 @@
+.main {
+  min-width: 210px;
+  border-radius: 4px;
+  border: 1px solid #79747e;
+  cursor: pointer;
+
+  position: relative;
+
+  color: #1c1b1f;
+
+  flex-grow: 1;
+}
+
+.main > *,
+.labelContainer {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.labelContainer {
+  padding: 16px 12px;
+}
+
+.main label {
+  padding: 0 4px;
+  background-color: white;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17.07px;
+
+  position: absolute;
+  top: 0;
+  left: 12px;
+  transform: translateY(-50%);
+}
+
+[dir="rtl"] .main label {
+  left: unset;
+  right: 12px;
+
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.main .input {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19.5px;
+
+  flex-grow: 1;
+}
+
+[dir="rtl"] .main .input {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+@media (max-width: 590px) {
+  .main {
+    min-width: 0;
+    border: none;
+    flex: 1 0 45%;
+  }
+
+  .labelContainer {
+    padding: 14px 0 0;
+  }
+
+  .main > * {
+    gap: 10px;
+  }
+
+  .main img {
+    width: 12px;
+    height: 12px;
+  }
+
+  .main label {
+    padding: 0;
+    left: 0;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14.63px;
+    color: #1c1b1f;
+  }
+
+  [dir="rtl"] .main label {
+    left: unset;
+    right: 0;
+
+    font-size: 10px;
+    line-height: 12.5px;
+  }
+
+  .main .input {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14.63px;
+  }
+
+  [dir="rtl"] .main .input {
+    font-size: 11px;
+  }
+
+  .calendar.checkIn {
+    left: unset !important;
+    right: -25px !important;
+    transform: translateX(0) !important;
+  }
+
+  .calendar.checkOut {
+    left: -25px !important;
+    transform: translateX(0) !important;
+  }
+
+  [dir="rtl"] .calendar.checkIn {
+    left: -20px !important;
+    right: unset !important;
+    transform: translateX(0) !important;
+  }
+
+  [dir="rtl"] .calendar.checkOut {
+    right: -20px !important;
+    left: unset !important;
+    transform: translateX(0) !important;
+  }
+}

@@ -1,0 +1,17 @@
+.main {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17.07px;
+}
+
+.totalPlacesNumber {
+  color: #ff8682;
+}
+
+@media (max-width: 590px) {
+  .main {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 14.63px;
+  }
+}

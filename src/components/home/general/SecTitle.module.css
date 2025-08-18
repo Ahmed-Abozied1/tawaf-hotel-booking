@@ -1,0 +1,30 @@
+.main {
+  margin-bottom: 16px;
+
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40.42px;
+  color: #000000;
+}
+
+[dir="rtl"] .main {
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+@media (max-width: 590px) {
+  .main {
+    margin-bottom: 8px;
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 19.2px;
+  }
+
+  [dir="rtl"] .main {
+    font-family: var(--font-poppins), sans-serif;
+    font-size: 13px;
+  }
+}
