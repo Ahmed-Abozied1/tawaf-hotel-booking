@@ -5,12 +5,13 @@ import { useLocale } from "next-intl";
 import Link from "next/link";
 import Image from "next/image";
 import classes from "./HotelDetails.module.css";
-import { getHotelById } from "@/data/hotels";
+import { fetchHotelById } from "@/data/hotelApi";
 import HotelGallery from "./HotelGallery";
 
 import HeaderBooking from "../header/HeaderBooking/HeaderBooking";
 import HotelMap from "./HotelMap";
 import RoomTypes from "./RoomTypes";
+import { PageLoadingOverlay, SkeletonLoader } from "../general/loading";
 
 import HotelDetailsContext from "@/store/hotel-details-ctx";
 
@@ -26,7 +27,7 @@ function HotelDetails({ hotelId }) {
     setIsMounted(true);
     let isMounted = true;
 
-    const fetchHotel = () => {
+    const fetchHotel = async () => {
       if (hotelId === undefined || hotelId === null || hotelId === '') {
         if (isMounted) {
           setError("Hotel ID is missing or invalid");
@@ -35,39 +36,12 @@ function HotelDetails({ hotelId }) {
         return;
       }
       
-      let numericId;
-      if (typeof hotelId === 'string') {
-        numericId = parseInt(hotelId, 10);
-      } else if (typeof hotelId === 'number') {
-        numericId = hotelId;
-      } else {
-        if (isMounted) {
-          setError("Invalid hotel ID format");
-          setLoading(false);
-        }
-        return;
-      }
-      
-      if (isNaN(numericId) || numericId < 1 || numericId > 12) {
-        if (isMounted) {
-          setError(`Hotel ID ${numericId} is out of range (1-12)`);
-          setLoading(false);
-        }
-        return;
-      }
-      
-      const hotelData = getHotelById(numericId);
-      
-      if (hotelData) {
-        if (isMounted) {
-          setHotel(hotelData);
-          setError(null);
-
-        }
-      } else {
-        if (isMounted) {
-          setError(`No hotel found with ID: ${numericId}`);
-        }
+      const hotelData = await fetchHotelById(hotelId);
+      if (hotelData && isMounted) {
+        setHotel(hotelData);
+        setError(null);
+      } else if (isMounted) {
+        setError(`Failed to load hotel`);
       }
       
       if (isMounted) {
@@ -98,49 +72,117 @@ function HotelDetails({ hotelId }) {
 
   if (loading) {
     return (
-      <div className={classes.loadingContainer}>
-        <div className={classes.loadingSpinner}></div>
-        <p className={classes.loadingText}>
-          {locale === "en" ? "Loading hotel details..." : "جارٍ تحميل تفاصيل الفندق..."}
-        </p>
+      <div className={classes.mainContainer}>
+        <div className={classes.searchSection}>
+          <HeaderBooking />
+        </div>
+        <div className={classes.contentContainer}>
+          <div className={classes.mainContent}>
+            <SkeletonLoader variant="card" />
+            <SkeletonLoader variant="card" />
+            <SkeletonLoader variant="card" />
+          </div>
+        </div>
+        <PageLoadingOverlay 
+          isLoading={true}
+          text={locale === "en" ? "Please wait while loading hotel data..." : "يرجى الانتظار لتحميل بيانات الفندق"}
+        />
       </div>
     );
   }
 
   if (error || !hotel) {
+    // Render a graceful placeholder page with the same design
+    const placeholderHotel = {
+      id: hotelId,
+      name_en: "Hotel Not Found",
+      name_ar: "الفندق غير موجود",
+      stars: 0,
+      address_en: "",
+      address_ar: "",
+      city: "makkah",
+      mainImage: null,
+      images: [],
+      amenities: [],
+      rooms: []
+    };
+
     return (
-      <div className={classes.errorContainer}>
-        <div className={classes.errorContent}>
-          <div className={classes.errorIcon}>⚠️</div>
-          <h2 className={classes.errorTitle}>
-            {locale === "en" ? "Hotel Not Found" : "الفندق غير موجود"}
-          </h2>
-          <p className={classes.errorMessage}>
-            {locale === "en" ? "The hotel you're looking for doesn't exist." : "الفندق الذي تبحث عنه غير موجود."}
-          </p>
-          <p className={classes.errorDetails}>
-            Hotel ID: {hotelId} | Type: {typeof hotelId}
-          </p>
-          
-          <div className={classes.testLinks}>
-            <h3>Test Links:</h3>
-            <p>Try these hotel IDs:</p>
-            <div className={classes.linkGrid}>
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(id => (
-                <Link 
-                  key={id} 
-                  href={`/hotel/${id}`}
-                  className={classes.testLink}
-                >
-                  Hotel {id}
-                </Link>
-              ))}
+      <div className={classes.mainContainer}>
+        {/* Search Section */}
+        <div className={classes.searchSection}>
+          <HeaderBooking />
+        </div>
+
+        {/* Main Content */}
+        <div className={classes.contentContainer}>
+          <div className={classes.mainContent}>
+            {/* Left Column - Main Content */}
+            <div className={classes.leftColumn}>
+              {/* Hotel Gallery - Compact */}
+              <div className={classes.gallerySection}>
+                <div className={classes.hotelHeader}>
+                  <h3 className={classes.hotelTitle}>
+                    {locale === "en" ? placeholderHotel.name_en : placeholderHotel.name_ar}
+                  </h3>
+                  <div className={classes.hotelRatingStars}>
+                    {[...Array(5)].map((_, i) => (
+                      <span key={i} className={classes.starEmpty}>★</span>
+                    ))}
+                  </div>
+                  <div className={classes.hotelLocationInfo}>
+                    <Image 
+                      src="/icons/location.svg" 
+                      alt="location" 
+                      width="20" 
+                      height="20" 
+                      className={classes.locationIcon}
+                    />
+                    <span className={classes.locationText}>
+                      {locale === 'en' ? 'Makkah' : 'مكة'}
+                    </span>
+                  </div>
+                </div>
+                <div className={classes.galleryWrapper}>
+                  <HotelGallery hotel={placeholderHotel} />
+                </div>
+              </div>
+
+              {/* Hotel Info & Amenities Card */}
+              <div className={classes.hotelInfoCard}>
+                <div className={classes.hotelDescription}>
+                  <h3 className={classes.descriptionTitle}>
+                    {locale === "en" ? "Hotel Description" : "وصف الفندق"}
+                  </h3>
+                  <p className={classes.descriptionText}>
+                    {locale === 'en' ? 'This hotel could not be found. Please go back to hotels.' : 'لا يمكن العثور على هذا الفندق. من فضلك عُد إلى صفحة الفنادق.'}
+                  </p>
+                </div>
+
+                <div className={classes.amenitiesSection}>
+                  <h4 className={classes.amenitiesTitle}>
+                    {locale === "en" ? "Amenities & Services" : "المرافق والخدمات"}
+                  </h4>
+                  <div className={classes.amenitiesGrid}></div>
+                </div>
+              </div>
+
+              {/* Room Types (fallback standardized) */}
+              <div className={classes.roomsSection}>
+                <RoomTypes hotel={placeholderHotel} />
+              </div>
+            </div>
+
+            {/* Right Column - Sidebar */}
+            <div className={classes.rightColumn}>
+              {/* Hotel Map */}
+              <div className={classes.mapSection}>
+                <div className={classes.mapWrapper}>
+                  <HotelMap hotel={placeholderHotel} />
+                </div>
+              </div>
             </div>
           </div>
-          
-          <Link href="/hotels" className={classes.backButton}>
-            {locale === "en" ? "Back to Hotels" : "العودة للفنادق"}
-          </Link>
         </div>
       </div>
     );
@@ -155,6 +197,8 @@ function HotelDetails({ hotelId }) {
       
       {/* Main Content */}
       <div className={classes.contentContainer}>
+
+        
         <div className={classes.mainContent}>
           {/* Left Column - Main Content */}
           <div className={classes.leftColumn}>
@@ -166,7 +210,7 @@ function HotelDetails({ hotelId }) {
                 </h3>
                 <div className={classes.hotelRatingStars}>
                   {[...Array(5)].map((_, i) => (
-                    <span key={i} className={i < hotel.starsNumber ? classes.starFilled : classes.starEmpty}>
+                    <span key={i} className={i < (hotel.stars || 0) ? classes.starFilled : classes.starEmpty}>
                       ★
                     </span>
                   ))}
@@ -180,7 +224,11 @@ function HotelDetails({ hotelId }) {
                     className={classes.locationIcon}
                   />
                   <span className={classes.locationText}>
-                    {hotel[`location_${locale}`] || hotel.location_en}
+                    {(() => {
+                      const cityLabel = hotel.city === 'makkah' ? (locale==='en'?'Makkah':'مكة') : (locale==='en'?'Madinah':'المدينة');
+                      const addressText = hotel[`address_${locale}`] || hotel.address_en || hotel.address_ar || '';
+                      return addressText ? `${cityLabel} , ${addressText}` : cityLabel;
+                    })()}
                   </span>
                 </div>
               </div>
@@ -207,71 +255,63 @@ function HotelDetails({ hotelId }) {
                   {locale === "en" ? "Amenities & Services" : "المرافق والخدمات"}
                 </h4>
                 <div className={classes.amenitiesGrid}>
-                  <div className={classes.amenityItem}>
-                    <img 
-                      src="/images/bus.png" 
-                      alt="Transportation" 
-                      className={classes.amenityIcon}
-                    />
-                    <span className={classes.amenityText}>
-                      {locale === "en" ? "Transportation to Haram" : "نقل للحرم"}
-                    </span>
-                  </div>
-                  
-                  <div className={classes.amenityItem}>
-                    <img 
-                      src="/images/car.png" 
-                      alt="Parking" 
-                      className={classes.amenityIcon}
-                    />
-                    <span className={classes.amenityText}>
-                      {locale === "en" ? "Car Parking" : "موقف سيارات"}
-                    </span>
-                  </div>
-                  
-                  <div className={classes.amenityItem}>
-                    <img 
-                      src="/images/sport.png" 
-                      alt="Gym" 
-                      className={classes.amenityIcon}
-                    />
-                    <span className={classes.amenityText}>
-                      {locale === "en" ? "Gym" : "صالة رياضية"}
-                    </span>
-                  </div>
-                  
-                  <div className={classes.amenityItem}>
-                    <img 
-                      src="/images/swimming.png" 
-                      alt="Swimming Pool" 
-                      className={classes.amenityIcon}
-                    />
-                    <span className={classes.amenityText}>
-                      {locale === "en" ? "Swimming Pool" : "حمام سباحة"}
-                    </span>
-                  </div>
-                  
-                  <div className={classes.amenityItem}>
-                    <img 
-                      src="/images/Restraunt.png" 
-                      alt="Restaurant" 
-                      className={classes.amenityIcon}
-                    />
-                    <span className={classes.amenityText}>
-                      {locale === "en" ? "Restaurant" : "مطعم"}
-                    </span>
-                  </div>
-                  
-                  <div className={classes.amenityItem}>
-                    <img 
-                      src="/images/cleaning.png" 
-                      alt="Room Cleaning" 
-                      className={classes.amenityIcon}
-                    />
-                    <span className={classes.amenityText}>
-                      {locale === "en" ? "Room Cleaning Service" : "خدمة تنظيف الغرف"}
-                    </span>
-                  </div>
+                  {/* Display amenities with images first */}
+                  {hotel.amenitiesWithImages && hotel.amenitiesWithImages.length > 0 ? (
+                    hotel.amenitiesWithImages.map((amenity, index) => (
+                      <div key={`with-image-${index}`} className={classes.amenityItem}>
+                        <div className={classes.amenityIconContainer}>
+                          <img 
+                            src={amenity.image} 
+                            alt={amenity[`name_${locale}`] || amenity.name_en} 
+                            className={classes.amenityIcon}
+                          />
+                        </div>
+                        <span className={classes.amenityText}>
+                          {amenity[`name_${locale}`] || amenity.name_en}
+                        </span>
+                      </div>
+                    ))
+                  ) : (
+                    /* Fallback to regular amenities */
+                    hotel.amenities && hotel.amenities.map((amenity, index) => {
+                      const amenityIcons = {
+                        wifi: "/images/wi-fi-icon.png",
+                        pool: "/images/swimming.png",
+                        parking: "/images/car.png",
+                        restaurant: "/images/Restraunt.png",
+                        gym: "/images/sport.png",
+                        room_service: "/images/cleaning.png",
+                        haram_shuttle: "/images/bus.png",
+                        spa: "/images/fitness.png",
+                        fitness: "/images/fitness.png"
+                      };
+                      
+                      const amenityNames = {
+                        wifi: { en: "WiFi", ar: "واي فاي" },
+                        pool: { en: "Swimming Pool", ar: "حمام سباحة" },
+                        parking: { en: "Car Parking", ar: "موقف سيارات" },
+                        restaurant: { en: "Restaurant", ar: "مطعم" },
+                        gym: { en: "Gym", ar: "صالة رياضية" },
+                        room_service: { en: "Room Service", ar: "خدمة الغرف" },
+                        haram_shuttle: { en: "Transportation to Haram", ar: "نقل للحرم" },
+                        spa: { en: "Spa", ar: "سبا" },
+                        fitness: { en: "Fitness Center", ar: "مركز لياقة بدنية" }
+                      };
+                      
+                      return (
+                        <div key={index} className={classes.amenityItem}>
+                          <img 
+                            src={amenityIcons[amenity] || "/images/wi-fi-icon.png"} 
+                            alt={amenityNames[amenity]?.[locale] || amenity} 
+                            className={classes.amenityIcon}
+                          />
+                          <span className={classes.amenityText}>
+                            {amenityNames[amenity]?.[locale] || amenity}
+                          </span>
+                        </div>
+                      );
+                    })
+                  )}
                 </div>
               </div>
             </div>

@@ -1,25 +1,26 @@
 .main {
   max-width: 850px;
 
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 19.5px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 22px;
   color: #000000;
 }
 
 [dir="rtl"] .main {
-  font-size: 15px;
-  font-weight: 300;
+  font-size: 17px;
+  font-weight: 400;
 }
 
 @media (max-width: 590px) {
   .main {
-    font-size: 9px;
-    font-weight: 400;
-    line-height: 14px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 25px;
   }
 
   [dir="rtl"] .main {
-    font-size: 8px;
+    font-size: 16px;
+    font-weight: 400;
   }
 }

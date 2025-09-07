@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-require('dotenv').config({ path: '../config.env' });
+require('dotenv').config({ path: './config.env' });
 
 const Hotel = require('../models/Hotel');
 const RamadanOffer = require('../models/RamadanOffer');
@@ -37,25 +37,26 @@ const amenitiesData = [
   { id: 'business', name_en: 'Business Center', name_ar: 'مركز أعمال', category: 'business', icon: 'business', sortOrder: 18 }
 ];
 
-// Sample Hotels Data
-const hotelsData = [
-  // Makkah Hotels
+// ========================================
+// 🏨 MAKKAH HOTELS - فنادق مكة المكرمة
+// ========================================
+const makkahHotelsData = [
   {
-    id: 'HTL001',
-    name_en: 'Makkah Royal Clock Tower',
-    name_ar: 'برج الساعة الملكي مكة',
-    description_en: 'Luxury hotel with stunning views of the Holy Haram, featuring world-class amenities and exceptional service.',
-    description_ar: 'فندق فاخر مع إطلالات خلابة على الحرم الشريف، يتميز بوسائل راحة عالمية وخدمة استثنائية.',
+    id: 'voco-hotel',
+    name_en: 'Voco Hotel Makkah',
+    name_ar: 'فندق فوكو مكة',
+    description_en: 'voco™ Makkah by IHG is located in the heart of Makkah, on Ibrahim Al Khalil Street in the Misfalah area, less than one kilometer away from the Holy Mosque.',
+    description_ar: "يقع فندق voco™ Makkah by IHG في قلب مكة المكرمة، على شارع إبراهيم الخليل في منطقة المصفّى، ويبعد أقل من كيلومتر واحد عن الحرم المكي الشريف",
     city: 'makkah',
-    address_en: 'Abraj Al-Bait Complex, King Abdul Aziz Road, Makkah',
-    address_ar: 'مجمع أبراج البيت، طريق الملك عبد العزيز، مكة المكرمة',
+    address_en: 'Makkah, Misfalah District, Ibrahim Al Khalil Street',
+    address_ar: 'مكة المكرمة، حي المسفلة، شارع إبراهيم الخليل',
     location: { latitude: 21.4188, longitude: 39.8262 },
-    distanceFromHaram: 100,
+    distanceFromHaram: 1400,
     rating: 4.8,
     reviewsCount: 2456,
     stars: 5,
-    images: ['/images/hotels/makkah-clock-tower-1.jpg', '/images/hotels/makkah-clock-tower-2.jpg'],
-    mainImage: '/images/hotels/makkah-clock-tower-main.jpg',
+    images: ['/images/voco2.jpeg', '/voco3.jpeg', '/voco4.jpeg','/voco5.jpeg'],
+    mainImage: '/images/voco1.jpeg',
     amenities: ['wifi', 'parking', 'ac', 'elevator', 'restaurant', 'roomservice', 'concierge', 'shuttle'],
     priceRange: { min: 800, max: 2500 },
     isActive: true,
@@ -64,14 +65,9 @@ const hotelsData = [
     checkOutTime: '12:00',
     policies_en: 'Check-in: 3:00 PM, Check-out: 12:00 PM. Cancellation free up to 24 hours before arrival.',
     policies_ar: 'تسجيل الوصول: 3:00 مساءً، تسجيل المغادرة: 12:00 ظهراً. إلغاء مجاني حتى 24 ساعة قبل الوصول.',
-    contact: {
-      phone: '+966-12-571-4000',
-      email: 'info@clocktowermakkah.com',
-      website: 'www.clocktowermakkah.com'
-    },
     rooms: [
       {
-        id: 'CLK001',
+        id: '1',
         name_en: 'Deluxe Room',
         name_ar: 'غرفة ديلوكس',
         description_en: 'Spacious room with modern amenities and Haram view',
@@ -85,7 +81,7 @@ const hotelsData = [
         isAvailable: true
       },
       {
-        id: 'CLK002',
+        id: '2',
         name_en: 'Royal Suite',
         name_ar: 'جناح ملكي',
         description_en: 'Luxurious suite with panoramic Haram view and premium services',
@@ -99,9 +95,9 @@ const hotelsData = [
     ]
   },
   {
-    id: 'HTL002',
-    name_en: 'Makkah Hilton Convention Hotel',
-    name_ar: 'فندق مكة هيلتون للمؤتمرات',
+    id: 'holiday-hotel',
+    name_en: 'Holiday Hotel Makkah',
+    name_ar: 'فندق هوليداي مكة',
     description_en: 'Modern hotel offering comfortable accommodation with easy access to the Holy Haram.',
     description_ar: 'فندق حديث يوفر إقامة مريحة مع سهولة الوصول إلى الحرم الشريف.',
     city: 'makkah',
@@ -120,7 +116,7 @@ const hotelsData = [
     isFeatured: true,
     rooms: [
       {
-        id: 'HIL001',
+        id: '1',
         name_en: 'Standard Room',
         name_ar: 'غرفة عادية',
         description_en: 'Comfortable room with city view',
@@ -130,13 +126,25 @@ const hotelsData = [
         amenities: ['ac', 'tv', 'safe'],
         images: ['/images/rooms/standard-room-1.jpg'],
         isAvailable: true
+      },
+      {
+        id: '2',
+        name_en: 'Superior Room',
+        name_ar: 'غرفة مميزة',
+        description_en: 'Upgraded room with better amenities and view',
+        description_ar: 'غرفة محسنة مع وسائل راحة أفضل وإطلالة أجمل',
+        price: 600,
+        capacity: { adults: 2, children: 1 },
+        amenities: ['ac', 'tv', 'safe', 'minibar'],
+        images: ['/images/rooms/superior-room-1.jpg'],
+        isAvailable: true
       }
     ]
   },
   {
-    id: 'HTL003',
-    name_en: 'Makkah Marriott Hotel',
-    name_ar: 'فندق مكة ماريوت',
+    id: 'address-hotel',
+    name_en: 'Address Hotel Makkah',
+    name_ar: 'فندق أدرس مكة',
     description_en: 'Premium hotel with excellent facilities and prime location near the Holy Mosque.',
     description_ar: 'فندق مميز بمرافق ممتازة وموقع رئيسي بالقرب من المسجد الحرام.',
     city: 'makkah',
@@ -155,7 +163,7 @@ const hotelsData = [
     isFeatured: true,
     rooms: [
       {
-        id: 'MAR001',
+        id: '1',
         name_en: 'Executive Room',
         name_ar: 'غرفة تنفيذية',
         description_en: 'Elegant room with premium amenities',
@@ -165,11 +173,27 @@ const hotelsData = [
         amenities: ['ac', 'tv', 'minibar', 'safe'],
         images: ['/images/rooms/executive-room-1.jpg'],
         isAvailable: true
+      },
+      {
+        id: '2',
+        name_en: 'Deluxe Suite',
+        name_ar: 'جناح ديلوكس',
+        description_en: 'Spacious suite with luxury amenities and city view',
+        description_ar: 'جناح واسع مع وسائل راحة فاخرة وإطلالة على المدينة',
+        price: 1200,
+        capacity: { adults: 3, children: 2 },
+        amenities: ['ac', 'tv', 'minibar', 'safe', 'balcony', 'bathtub'],
+        images: ['/images/rooms/deluxe-suite-1.jpg'],
+        isAvailable: true
       }
     ]
-  },
+  }
+];
 
-  // Madinah Hotels
+// ========================================
+// 🏨 MADINAH HOTELS - فنادق المدينة المنورة
+// ========================================
+const madinahHotelsData = [
   {
     id: 'HTL004',
     name_en: 'Madinah Oberoi Hotel',
@@ -192,7 +216,7 @@ const hotelsData = [
     isFeatured: true,
     rooms: [
       {
-        id: 'OBE001',
+        id: '1',
         name_en: 'Premier Room',
         name_ar: 'غرفة بريمير',
         description_en: 'Luxurious room with mosque view',
@@ -227,7 +251,7 @@ const hotelsData = [
     isFeatured: true,
     rooms: [
       {
-        id: 'MOV001',
+        id: '1',
         name_en: 'Superior Room',
         name_ar: 'غرفة فائقة',
         description_en: 'Comfortable room with modern amenities',
@@ -242,6 +266,9 @@ const hotelsData = [
   }
 ];
 
+// Combine all hotels data
+const hotelsData = [...makkahHotelsData, ...madinahHotelsData];
+
 // Sample Ramadan Offers
 const ramadanOffersData = [
   {
@@ -250,7 +277,7 @@ const ramadanOffersData = [
     title_ar: 'عرض رمضان المبكر الخاص',
     description_en: 'Book early and save 30% on your Ramadan stay with complimentary Iftar.',
     description_ar: 'احجز مبكراً واحصل على خصم 30% على إقامتك في رمضان مع إفطار مجاني.',
-    hotel_id: 'HTL001',
+    hotel_id: 'voco-hotel',
     originalPrice: 1000,
     offerPrice: 700,
     discount: 30,
@@ -280,7 +307,7 @@ const ramadanOffersData = [
     title_ar: 'باقة رمضان العائلية',
     description_en: 'Perfect family package with spacious rooms and special amenities for children.',
     description_ar: 'باقة عائلية مثالية مع غرف واسعة ووسائل راحة خاصة للأطفال.',
-    hotel_id: 'HTL004',
+    hotel_id: 'address-hotel',
     originalPrice: 800,
     offerPrice: 600,
     discount: 25,
@@ -304,7 +331,7 @@ const ramadanOffersData = [
 // Sample Reviews
 const reviewsData = [
   {
-    hotel_id: 'HTL001',
+    hotel_id: 'voco-hotel',
     name: 'Ahmed Al-Rashid',
     rate: 5,
     description: 'Exceptional service and perfect location. The view of Haram from our room was breathtaking. Highly recommended!',
@@ -312,90 +339,66 @@ const reviewsData = [
     isApproved: true
   },
   {
-    hotel_id: 'HTL001',
+    hotel_id: 'voco-hotel',
     name: 'Fatima Khan',
     rate: 4,
     description: 'Very comfortable stay with excellent facilities. The staff was very helpful and courteous.',
     isApproved: true
   },
   {
-    hotel_id: 'HTL002',
+    hotel_id: 'holiday-hotel',
     name: 'Mohammad Ibrahim',
     rate: 4,
     description: 'Good hotel with reasonable prices. Clean rooms and good location near the Haram.',
     isApproved: true
   },
   {
-    hotel_id: 'HTL004',
-    name: 'Aisha Abdullah',
+    hotel_id: 'address-hotel',
+    name: 'Sarah Al-Zahra',
     rate: 5,
-    description: 'Outstanding experience in Madinah. The hotel exceeded our expectations in every way.',
-    image: '/uploads/reviews/reviewer-2.jpg',
+    description: 'Excellent hotel with beautiful rooms and great service. Perfect for families.',
     isApproved: true
   },
   {
-    hotel_id: 'HTL005',
-    name: 'Omar Hassan',
-    rate: 4,
-    description: 'Comfortable rooms and good service. The shuttle to the Prophet\'s Mosque was very convenient.',
+    hotel_id: 'HTL004',
+    name: 'Omar Al-Mahmoud',
+    rate: 5,
+    description: 'Amazing experience at this hotel. The proximity to the Prophet\'s Mosque is perfect.',
     isApproved: true
   }
 ];
 
-// Terms and Conditions
+// Sample Terms and Conditions
 const termsData = {
-  id: 'terms_2024',
   title_en: 'Terms and Conditions',
   title_ar: 'الشروط والأحكام',
   content_en: `
-    <h2>Terms and Conditions</h2>
-    <p>Welcome to Tawaf Hotel Booking System. By using our services, you agree to the following terms:</p>
+    Welcome to our hotel booking platform. By using our services, you agree to the following terms and conditions:
     
-    <h3>1. Booking Policy</h3>
-    <p>All bookings are subject to availability and confirmation. Rates are subject to change without prior notice.</p>
+    1. **Booking and Cancellation**: Bookings can be cancelled up to 24 hours before check-in for free.
+    2. **Payment**: Full payment is required at the time of booking.
+    3. **Check-in/Check-out**: Check-in time is 3:00 PM, check-out time is 12:00 PM.
+    4. **Children**: Children under 12 stay free when sharing a room with parents.
+    5. **Pets**: No pets are allowed in our hotels.
+    6. **Smoking**: Smoking is prohibited in all rooms and public areas.
+    7. **Damages**: Guests are responsible for any damages to hotel property.
+    8. **Privacy**: We respect your privacy and will not share your personal information.
     
-    <h3>2. Payment Terms</h3>
-    <p>Payment is required at the time of booking confirmation. We accept major credit cards and bank transfers.</p>
-    
-    <h3>3. Cancellation Policy</h3>
-    <p>Cancellations must be made at least 24 hours before check-in for a full refund. Late cancellations may incur charges.</p>
-    
-    <h3>4. Hotel Policies</h3>
-    <p>Guests must comply with individual hotel policies and regulations. Check-in time is typically 3:00 PM and check-out is 12:00 PM.</p>
-    
-    <h3>5. Liability</h3>
-    <p>Tawaf acts as a booking platform and is not liable for hotel services, amenities, or any incidents during your stay.</p>
-    
-    <h3>6. Privacy Policy</h3>
-    <p>We respect your privacy and protect your personal information according to our Privacy Policy.</p>
-    
-    <h3>Contact Us</h3>
-    <p>For any questions or support, please contact our customer service team at support@tawaf.com or +966-XX-XXXX-XXX.</p>
+    For any questions, please contact our customer service team.
   `,
   content_ar: `
-    <h2>الشروط والأحكام</h2>
-    <p>مرحباً بكم في نظام حجز فنادق طواف. باستخدام خدماتنا، فإنكم توافقون على الشروط التالية:</p>
+    مرحباً بكم في منصة حجز الفنادق لدينا. باستخدام خدماتنا، فإنكم توافقون على الشروط والأحكام التالية:
     
-    <h3>1. سياسة الحجز</h3>
-    <p>جميع الحجوزات تخضع للتوفر والتأكيد. الأسعار قابلة للتغيير دون إشعار مسبق.</p>
+    1. **الحجز والإلغاء**: يمكن إلغاء الحجوزات مجاناً حتى 24 ساعة قبل تسجيل الوصول.
+    2. **الدفع**: مطلوب الدفع الكامل في وقت الحجز.
+    3. **تسجيل الوصول/المغادرة**: وقت تسجيل الوصول هو 3:00 مساءً، وقت تسجيل المغادرة هو 12:00 ظهراً.
+    4. **الأطفال**: الأطفال تحت 12 سنة يبقون مجاناً عند مشاركة غرفة مع الوالدين.
+    5. **الحيوانات الأليفة**: لا يُسمح بالحيوانات الأليفة في فنادقنا.
+    6. **التدخين**: التدخين ممنوع في جميع الغرف والمناطق العامة.
+    7. **الأضرار**: الضيوف مسؤولون عن أي أضرار تلحق بممتلكات الفندق.
+    8. **الخصوصية**: نحترم خصوصيتكم ولن نشارك معلوماتكم الشخصية.
     
-    <h3>2. شروط الدفع</h3>
-    <p>يتطلب الدفع في وقت تأكيد الحجز. نقبل بطاقات الائتمان الرئيسية والتحويلات البنكية.</p>
-    
-    <h3>3. سياسة الإلغاء</h3>
-    <p>يجب إجراء الإلغاءات قبل 24 ساعة على الأقل من تسجيل الوصول للحصول على استرداد كامل. الإلغاءات المتأخرة قد تتضمن رسوماً.</p>
-    
-    <h3>4. سياسات الفندق</h3>
-    <p>يجب على الضيوف الامتثال لسياسات ولوائح الفندق الفردية. وقت تسجيل الوصول عادة 3:00 مساءً والمغادرة 12:00 ظهراً.</p>
-    
-    <h3>5. المسؤولية</h3>
-    <p>طواف يعمل كمنصة حجز وغير مسؤول عن خدمات الفندق أو وسائل الراحة أو أي حوادث أثناء إقامتكم.</p>
-    
-    <h3>6. سياسة الخصوصية</h3>
-    <p>نحن نحترم خصوصيتكم ونحمي معلوماتكم الشخصية وفقاً لسياسة الخصوصية الخاصة بنا.</p>
-    
-    <h3>اتصل بنا</h3>
-    <p>لأي استفسارات أو دعم، يرجى الاتصال بفريق خدمة العملاء على support@tawaf.com أو +966-XX-XXXX-XXX.</p>
+    لأي أسئلة، يرجى الاتصال بفريق خدمة العملاء لدينا.
   `,
   type: 'terms',
   version: '1.0',
@@ -476,7 +479,8 @@ async function seedDatabase() {
     console.log('\n🎉 Database seeded successfully!');
     console.log('\nSample data includes:');
     console.log(`📊 ${amenitiesData.length} amenities`);
-    console.log(`🏨 ${hotelsData.length} hotels (${hotelsData.filter(h => h.city === 'makkah').length} in Makkah, ${hotelsData.filter(h => h.city === 'madinah').length} in Madinah)`);
+    console.log(`🏨 ${makkahHotelsData.length} hotels in Makkah`);
+    console.log(`🏨 ${madinahHotelsData.length} hotels in Madinah`);
     console.log(`🎁 ${ramadanOffersData.length} Ramadan offers`);
     console.log(`⭐ ${reviewsData.length} customer reviews`);
     console.log(`📋 Terms and conditions`);

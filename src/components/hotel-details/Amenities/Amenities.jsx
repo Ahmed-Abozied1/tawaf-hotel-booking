@@ -11,6 +11,7 @@ function Amenities() {
   const { hotelDetails } = useContext(HotelDetailsContext);
   const locale = useLocale();
 
+
   return (
     <section className={classes.main}>
       <div className={classes.grid}>

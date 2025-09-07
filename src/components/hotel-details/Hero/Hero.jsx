@@ -33,40 +33,30 @@ function Hero() {
           <div className={classes.left}>
             <div className={classes.hotelNameContainer}>
               <h2 className={classes.hotelName}>
-                {hotelDetails["name_" + locale]}
+                {hotelDetails[`name_${locale}`] || hotelDetails.name}
               </h2>
-              <Rating rating={hotelDetails.rate} isBeg />
+              <Rating rating={hotelDetails.rating || hotelDetails.rate || hotelDetails.starsNumber} isBeg />
             </div>
             <Location
               className={classes.location}
-              location={hotelDetails["possition_" + locale]}
+              location={hotelDetails[`location_${locale}`] || hotelDetails.location}
               isBeg
             />
-            {/* <div className={classes.numOfReviewsContainer}>
-              <span className={classes["unknown🤔"]}>
-                {hotelDetails.average_rate}
-              </span>
-              <b>
-                {evaluateRating(parseFloat(hotelDetails.average_rate), locale)}
-              </b>
-              {hotelDetails.all_rates.length}{" "}
-              {locale === "en" ? "reviews" : "مراجعة"}
-            </div> */}
           </div>
           <div className={classes.right}>
             <div className={classes.priceContainer}>
               <span className={classes.price}>
                 {locale === "en"
-                  ? "SAR " + hotelDetails.price
-                  : hotelDetails.price + " ريال"}
+                  ? "SAR " + (hotelDetails.currentPrice || hotelDetails.price)
+                  : (hotelDetails.currentPrice || hotelDetails.price) + " ريال"}
               </span>
               /{locale === "en" ? "night" : "ليلة"}
-              {hotelDetails.discount_price !== null ? (
+              {(hotelDetails.originalPrice && hotelDetails.originalPrice !== hotelDetails.currentPrice) ? (
                 <div className={classes.discountPrice}>
                   <span className={classes.price}>
                     {locale === "en"
-                      ? "SAR " + hotelDetails.discount_price
-                      : hotelDetails.discount_price + " ريال"}
+                      ? "SAR " + hotelDetails.originalPrice
+                      : hotelDetails.originalPrice + " ريال"}
                   </span>
                   /{locale === "en" ? "night" : "ليلة"}
                 </div>
@@ -87,18 +77,14 @@ function Hero() {
                   height="20"
                 />
               </button>
-              {/* <button type="button" className={classes.shareBtn}>
-                <Image
-                  src="/icons/share.svg"
-                  alt="share"
-                  width="20"
-                  height="20"
-                />
-              </button> */}
               <PriButton
                 className={classes.bookNowBtn}
                 onClick={() => {
-                  router.push("/hotel-details#hotel-details-page-rooms");
+                  // Scroll to rooms section
+                  const roomsSection = document.getElementById('hotel-details-page-rooms');
+                  if (roomsSection) {
+                    roomsSection.scrollIntoView({ behavior: 'smooth' });
+                  }
                 }}
               >
                 {locale === "en" ? "Book now" : "احجز الآن"}
@@ -109,9 +95,13 @@ function Hero() {
 
         <div className={classes.imagesGrid}>
           <div className={classes.mainImage}>
-            <Image src={hotelDetails.image[0]} alt="Voco Hotel" fill />
+            <Image 
+              src={Array.isArray(hotelDetails.image) ? hotelDetails.image[0] : hotelDetails.image} 
+              alt={hotelDetails[`name_${locale}`] || "Hotel"} 
+              fill 
+            />
           </div>
-          {hotelDetails.image.length > 1 ? (
+          {Array.isArray(hotelDetails.image) && hotelDetails.image.length > 1 ? (
             <div className={classes.otherImagesContainer}>
               {hotelDetails.image.map((image, index) => {
                 if (index === 0 || index > 4) return;
@@ -128,7 +118,7 @@ function Hero() {
               })}
             </div>
           ) : null}
-          {hotelDetails.image.length > 5 ? (
+          {Array.isArray(hotelDetails.image) && hotelDetails.image.length > 5 ? (
             <button
               type="button"
               className={classes.viewAllBtn}

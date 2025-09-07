@@ -1,0 +1,411 @@
+/* Progress Indicator Container */
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Progress Bar Wrapper */
+.progressWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Progress Track */
+.progressTrack {
+  width: 100%;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Progress Fill */
+.progressFill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.progressFill.animated {
+  animation: progressShimmer 2s infinite;
+}
+
+/* Color Variants */
+.primary {
+  background: linear-gradient(90deg, #f19b2d 0%, #d88725 100%);
+}
+
+.secondary {
+  background: linear-gradient(90deg, #6b7280 0%, #4b5563 100%);
+}
+
+.success {
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+}
+
+.error {
+  background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+}
+
+.warning {
+  background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+}
+
+.info {
+  background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+}
+
+/* Shimmer Animation */
+@keyframes progressShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Progress Text */
+.progressText {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.progressLabel {
+  color: #374151;
+}
+
+.percentage {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* Size Variants */
+.small .progressTrack {
+  height: 4px;
+}
+
+.small .progressText {
+  font-size: 12px;
+}
+
+.medium .progressTrack {
+  height: 8px;
+}
+
+.medium .progressText {
+  font-size: 14px;
+}
+
+.large .progressTrack {
+  height: 12px;
+}
+
+.large .progressText {
+  font-size: 16px;
+}
+
+/* Steps Container */
+.stepsContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  position: relative;
+}
+
+.stepCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.stepLabel {
+  font-size: 12px;
+  text-align: center;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.stepNumber {
+  color: #6b7280;
+}
+
+.checkmark {
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Step States */
+.step.completed .stepCircle {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+}
+
+.step.completed .stepLabel {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.step.current .stepCircle {
+  background: linear-gradient(135deg, #f19b2d 0%, #d88725 100%);
+  color: white;
+  box-shadow: 0 4px 8px rgba(241, 155, 45, 0.3);
+  animation: pulse 2s infinite;
+}
+
+.step.current .stepLabel {
+  color: #f19b2d;
+  font-weight: 600;
+}
+
+.step.pending .stepCircle {
+  background: #f3f4f6;
+  color: #9ca3af;
+  border: 2px solid #e5e7eb;
+}
+
+.step.pending .stepLabel {
+  color: #9ca3af;
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Circular Progress */
+.circularContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.circularWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circularSvg {
+  transform: rotate(-90deg);
+}
+
+.circularBackground {
+  fill: none;
+  stroke: #e5e7eb;
+}
+
+.circularProgress {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.circularContent {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.circularPercentage {
+  font-size: 18px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.circularText {
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* Step Progress */
+.stepProgressContainer {
+  display: flex;
+  gap: 16px;
+}
+
+.stepProgressContainer.horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.stepProgressContainer.vertical {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  flex: 1;
+}
+
+.stepConnector {
+  position: absolute;
+  background: #e5e7eb;
+  transition: background 0.3s ease;
+}
+
+.stepProgressContainer.horizontal .stepConnector {
+  top: 16px;
+  left: 16px;
+  right: -16px;
+  height: 2px;
+}
+
+.stepProgressContainer.vertical .stepConnector {
+  top: 32px;
+  left: 16px;
+  bottom: -16px;
+  width: 2px;
+}
+
+.stepItem:last-child .stepConnector {
+  display: none;
+}
+
+.stepItem.completed + .stepItem .stepConnector {
+  background: #10b981;
+}
+
+.stepContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stepTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.stepDescription {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stepsContainer {
+    gap: 4px;
+  }
+  
+  .stepCircle {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  
+  .stepLabel {
+    font-size: 10px;
+  }
+  
+  .stepProgressContainer {
+    gap: 12px;
+  }
+  
+  .stepItem {
+    gap: 8px;
+  }
+  
+  .circularPercentage {
+    font-size: 16px;
+  }
+  
+  .circularText {
+    font-size: 10px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .progressTrack {
+    background: #374151;
+  }
+  
+  .progressLabel {
+    color: #f3f4f6;
+  }
+  
+  .percentage {
+    color: #9ca3af;
+  }
+  
+  .stepLabel {
+    color: #9ca3af;
+  }
+  
+  .step.pending .stepCircle {
+    background: #374151;
+    color: #6b7280;
+    border-color: #4b5563;
+  }
+  
+  .step.pending .stepLabel {
+    color: #6b7280;
+  }
+  
+  .circularBackground {
+    stroke: #374151;
+  }
+  
+  .circularPercentage {
+    color: #f3f4f6;
+  }
+  
+  .circularText {
+    color: #9ca3af;
+  }
+  
+  .stepTitle {
+    color: #f3f4f6;
+  }
+  
+  .stepDescription {
+    color: #9ca3af;
+  }
+}

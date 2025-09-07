@@ -14,7 +14,7 @@ if not exist .env.local (
         echo # Tawaf Frontend Environment Variables
         echo NEXT_PUBLIC_API_BASE_URL=http://localhost:5000/api
         echo NEXT_PUBLIC_GOOGLE_API_KEY=your_google_maps_api_key_here
-        echo NEXT_PUBLIC_WHATSAPP_NUMBER=96596982403
+        echo NEXT_PUBLIC_WHATSAPP_NUMBER=+966501874525
         echo NODE_ENV=development
     ) > .env.local
     echo ✅ Frontend environment created!

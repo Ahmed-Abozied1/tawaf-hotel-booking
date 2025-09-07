@@ -61,7 +61,7 @@ function Terms() {
             </p>
             <p className={classes.content}>
               {locale === "en" ? "- Phone: " : "- الهاتف: "}
-              <Link href="tel:+96596982403">+96596982403</Link>
+              <Link href="tel:+966501874525">+966501874525</Link>
             </p>
             <p className={classes.contentFooter}>
               {locale === "en"

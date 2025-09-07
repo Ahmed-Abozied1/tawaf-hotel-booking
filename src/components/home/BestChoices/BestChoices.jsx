@@ -55,19 +55,8 @@ function BestChoices() {
   ];
 
   const handleHotelClick = (hotel) => {
-    // Store hotel data and navigate to hotel details or booking
-    const hotelData = {
-      id: hotel.id,
-      name: hotel[`name_${locale}`],
-      location: hotel[`location_${locale}`],
-      rating: hotel.rating,
-      image: hotel.image,
-      price: hotel.price,
-      originalPrice: hotel.originalPrice
-    };
-
-    // Navigate to hotel details or booking page
-    router.push(`/hotel-details?hotel=${hotel.id}`);
+    // Navigate to hotel details page
+    router.push(`/hotel/${hotel.id}`);
   };
 
   return (

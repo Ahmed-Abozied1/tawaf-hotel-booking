@@ -18,7 +18,7 @@ router.get('/', async (req, res) => {
       sort = 'rating'
     } = req.query;
 
-    let query = { isActive: true };
+    let query = { isActive: true, createdBy: 'admin' };
     
     // Single hotel by ID
     if (hotel_id) {
@@ -50,11 +50,21 @@ router.get('/', async (req, res) => {
     // Apply filters
     if (city) query.city = city;
     if (min_price || max_price) {
-      query['priceRange.min'] = {};
-      if (min_price) query['priceRange.min'].$gte = parseInt(min_price);
-      if (max_price) query['priceRange.max'] = { $lte: parseInt(max_price) };
+      query.$or = [];
+      if (min_price) {
+        query.$or.push(
+          { 'originalPrice': { $gte: parseInt(min_price) } },
+          { 'discountedPrice': { $gte: parseInt(min_price) } }
+        );
+      }
+      if (max_price) {
+        query.$or.push(
+          { 'originalPrice': { $lte: parseInt(max_price) } },
+          { 'discountedPrice': { $lte: parseInt(max_price) } }
+        );
+      }
     }
-    if (rating) query.rating = { $gte: parseFloat(rating) };
+    if (rating) query.stars = { $gte: parseFloat(rating) };
     if (amenities) {
       const amenityList = amenities.split(',');
       query.amenities = { $in: amenityList };
@@ -64,33 +74,57 @@ router.get('/', async (req, res) => {
     let sortOptions = {};
     switch (sort) {
       case 'price_low':
-        sortOptions = { 'priceRange.min': 1 };
+        sortOptions = { 'discountedPrice': 1, 'originalPrice': 1 };
         break;
       case 'price_high':
-        sortOptions = { 'priceRange.max': -1 };
+        sortOptions = { 'discountedPrice': -1, 'originalPrice': -1 };
         break;
       case 'rating':
-        sortOptions = { rating: -1, reviewsCount: -1 };
+        sortOptions = { stars: -1, reviewsCount: -1 };
         break;
       case 'distance':
         sortOptions = { distanceFromHaram: 1 };
         break;
       default:
-        sortOptions = { isFeatured: -1, rating: -1 };
+        sortOptions = { isFeatured: -1, stars: -1 };
     }
 
     const skip = (parseInt(page) - 1) * parseInt(limit);
     
-    const hotels = await Hotel.find(query)
+    let hotels = await Hotel.find(query)
       .sort(sortOptions)
       .skip(skip)
       .limit(parseInt(limit));
 
     const total = await Hotel.countDocuments(query);
 
+    // Normalize image URLs to absolute and add reviews count and rating
+    const toAbsolute = (url) => {
+      if (!url) return url;
+      if (url.startsWith('http')) return url;
+      if (url.startsWith('/')) return `${req.protocol}://${req.get('host')}${url}`;
+      return url;
+    };
+
+    const hotelsWithReviews = await Promise.all(hotels.map(async (hotel) => {
+      const reviews = await Review.find({ hotel_id: hotel.id, isApproved: true });
+      const avgRating = reviews.length > 0 
+        ? reviews.reduce((sum, review) => sum + review.rate, 0) / reviews.length 
+        : 0;
+      
+      const obj = hotel.toObject();
+      obj.mainImage = toAbsolute(obj.mainImage) || (Array.isArray(obj.images) && toAbsolute(obj.images[0])) || obj.mainImage;
+      if (Array.isArray(obj.images)) {
+        obj.images = obj.images.map(toAbsolute);
+      }
+      obj.rating = Math.round(avgRating * 10) / 10;
+      obj.reviewsCount = reviews.length;
+      return obj;
+    }));
+
     res.json({
       success: true,
-      hotels,
+      hotels: hotelsWithReviews,
       total,
       page: parseInt(page),
       pages: Math.ceil(total / parseInt(limit))
@@ -110,6 +144,33 @@ router.get('/', async (req, res) => {
 router.post('/', async (req, res) => {
   try {
     const hotelData = req.body;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     
     // Generate unique ID if not provided
     if (!hotelData.id) {
@@ -193,6 +254,45 @@ router.delete('/:id', async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Error deleting hotel',
+      error: error.message
+    });
+  }
+});
+
+// GET /api/hotels/detail/:id - Get single hotel with rooms
+router.get('/detail/:id', async (req, res) => {
+  try {
+    const hotel = await Hotel.findOne({ id: req.params.id, isActive: true });
+    
+    if (!hotel) {
+      return res.status(404).json({
+        success: false,
+        message: 'Hotel not found'
+      });
+    }
+
+    // Get hotel reviews count and average rating
+    const reviews = await Review.find({ hotel_id: hotel.id, isApproved: true });
+    const avgRating = reviews.length > 0 
+      ? reviews.reduce((sum, review) => sum + review.rate, 0) / reviews.length 
+      : 0;
+    
+    const hotelWithReviews = {
+      ...hotel.toObject(),
+      rating: Math.round(avgRating * 10) / 10,
+      reviewsCount: reviews.length
+    };
+
+    res.json({
+      success: true,
+      hotel: hotelWithReviews
+    });
+
+  } catch (error) {
+    console.error('Hotel detail fetch error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching hotel details',
       error: error.message
     });
   }

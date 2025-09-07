@@ -43,7 +43,7 @@ function BestHotels() {
       id: "madinah", 
       title_ar: "فنادق المدينة المنورة",
       title_en: "Madinah Hotels",
-      description_ar: "أفضل الفنادق قريباً من المسجد النبوي",
+      description_ar: "أقرب الفنادق للمسجد النبوى",
       description_en: "Best hotels near the Prophet's Mosque",
       image: "/images/maddinha.webp",
       destination: "Madinah",

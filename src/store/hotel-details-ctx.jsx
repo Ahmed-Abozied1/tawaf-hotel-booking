@@ -163,6 +163,29 @@ export function HotelDetailsContextProvider({ children }) {
 
   const handleFetchHotelDetails = useCallback(async (hotelId) => {
     try {
+      // Try to fetch from API first
+      try {
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/hotels?hotel_id=${hotelId}`
+        );
+        
+        if (response.data.success && response.data.hotels.length > 0) {
+          const hotelData = response.data.hotels[0];
+          
+          if (isMountedRef.current) {
+            setHotelDetails(hotelData);
+          }
+          
+          // Store hotel details in localStorage
+          localStorage.setItem("hotelDetails", JSON.stringify(hotelData));
+          confirmHotelIsFavourited(hotelId);
+          return;
+        }
+      } catch (apiError) {
+        console.log("API not available, using mock data:", apiError.message);
+      }
+      
+      // Fallback to mock data
       const data = getHotelById(hotelId);
       
       if (isMountedRef.current) {

@@ -1,10 +1,11 @@
-import { useContext } from "react";
+import { useContext, useState, useEffect, useRef, useCallback } from "react";
 import classes from "./HotelResults.module.css";
 import { useLocale } from "next-intl";
 import Loader from "@/components/general/Loader";
+import LoadingState from "@/components/general/LoadingState";
+import { SkeletonLoader, HotelCardSkeleton } from "@/components/general/loading";
 
 import ModernHotelCard from "./ModernHotelCard";
-import { hotelsData, filterHotels } from "@/data/hotels";
 import HotelsContext from "@/store/hotels-ctx";
 
 function HotelResults({ results, onShowMoreClick, isLoadingResults }) {
@@ -17,78 +18,154 @@ function HotelResults({ results, onShowMoreClick, isLoadingResults }) {
     searchFilters,
   } = useContext(HotelsContext);
   const locale = useLocale();
+  
+  const [displayedHotels, setDisplayedHotels] = useState(4);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const observerRef = useRef();
+  const lastHotelRef = useRef();
+
+  // Reset displayed hotels when results change
+  useEffect(() => {
+    setDisplayedHotels(4);
+  }, [results]);
+
+  // Intersection Observer for infinite scroll
+  const lastHotelElementRef = useCallback(node => {
+    if (isLoadingMore) return;
+
+    if (observerRef.current) observerRef.current.disconnect();
+
+    observerRef.current = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        const totalHotels = Array.isArray(results) ? results.length : 0;
+        if (displayedHotels < totalHotels) {
+          handleLoadMore();
+        }
+      }
+    });
+
+    if (node) observerRef.current.observe(node);
+  }, [isLoadingMore, displayedHotels, searchFilters]);
+
+  const handleLoadMore = async () => {
+    setIsLoadingMore(true);
+    // Simulate loading delay
+    await new Promise(resolve => setTimeout(resolve, 800));
+    setDisplayedHotels(prev => prev + 4);
+    setIsLoadingMore(false);
+  };
+
+  if (isLoadingResults) {
+    return (
+      <div className={classes.hotelResults}>
+        <div className={classes.hotelCardsContainer}>
+          <HotelCardSkeleton />
+          <HotelCardSkeleton />
+          <HotelCardSkeleton />
+          <HotelCardSkeleton />
+        </div>
+        <LoadingState 
+          isLoading={true}
+          loadingText={locale === "en" ? "Loading hotels..." : "جاري تحميل الفنادق..."}
+          size="large"
+          color="primary"
+        />
+      </div>
+    );
+  }
+
+  if (!results || results.length === 0) {
+    return (
+      <div className={classes.hotelResults}>
+        <div className={classes.hotelCardsContainer}>
+          <div className={classes.noResults}>
+            <div>
+              <p>{locale === "en" ? "No hotels to display" : "لا يوجد فنادق لعرضها"}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Get hotels to show
+  const hotelsToShow = results.slice(0, displayedHotels);
 
   return (
     <div className={classes.hotelResults}>
       <div className={classes.hotelCardsContainer}>
-        {isLoadingResults ? (
-          <Loader />
-        ) : (() => {
-            // استخدام دالة الفلترة من الملف المنفصل  
-            const filters = searchFilters || {
-              destination: "Makkah",
-              minPrice: 65,
-              maxPrice: 10000,
-              rating: 1,
-              amenities: []
-            };
-            
-            const filteredStaticHotels = filterHotels(filters);
-            
-            // إذا لم تجد فنادق مفلترة، اعرض رسالة
-            if (!filteredStaticHotels || filteredStaticHotels.length === 0) {
-              return (
-                <div className={classes.noResults}>
-                  <div>
-                    <p>{locale === "en" ? "No search results" : "لا يوجد نتائج بحث"}</p>
-                  </div>
-                </div>
-              );
-            }
+        {hotelsToShow.map((hotel, index) => {
+          const imageUrl = Array.isArray(hotel.images)
+            ? (hotel.images[0] || '/images/placeholder-hotel.jpg')
+            : (typeof hotel.mainImage === 'string' && hotel.mainImage.trim() !== ''
+              ? hotel.mainImage
+              : '/images/placeholder-hotel.jpg');
 
-            // عرض الفنادق المفلترة
-            return filteredStaticHotels.map((staticHotel, index) => {
-              // استخدم البيانات الأصلية للفندق أو بيانات افتراضية
-              const res = results.length > 0 ? (results[index % results.length] || { id: staticHotel.id }) : { id: staticHotel.id };
+          const imagesCount = Array.isArray(hotel.images) ? hotel.images.length : (hotel.mainImage ? 1 : 0);
 
-              // معالجة الصور: إذا كانت Array خذ الأولى، إذا كانت String استخدمها كما هي، وإلا استخدم صورة ثابتة
-              const imageUrl = Array.isArray(res.image)
-                ? (res.image[0] || staticHotel.image)
-                : (typeof res.image === 'string' && res.image.trim() !== ''
-                  ? res.image
-                  : staticHotel.image);
-
-              const imagesCount = Array.isArray(res.image) ? res.image.length : 1;
-              
-              return (
+          // Add ref to last hotel for intersection observer
+          if (index === hotelsToShow.length - 1) {
+            const cityLabel = hotel.city === 'makkah' ? (locale==='en'?'Makkah':'مكة') : (locale==='en'?'Madinah':'المدينة');
+            const addressText = hotel[`address_${locale}`] || hotel.address_en || hotel.address_ar || '';
+            const locationText = addressText ? `${cityLabel} , ${addressText}` : cityLabel;
+            return (
+              <div key={hotel.id || index} ref={lastHotelElementRef}>
                 <ModernHotelCard
-                  key={staticHotel.id}
-                  hotelObj={res}
-                  hotelId={staticHotel.id}
+                  hotelObj={hotel}
+                  hotelId={hotel.id}
                   image={imageUrl}
                   imagesNumber={imagesCount}
-                  name={staticHotel[`name_${locale}`]}
-                  location={staticHotel[`location_${locale}`]}
-                  starsNumber={staticHotel.starsNumber}
-                  amenitiesNumber={staticHotel.amenities?.length || 8}
-                  averageRating={staticHotel.starsNumber}
-                  reviewsNumber={res.all_rates?.length || 45}
-                  originalPrice={staticHotel.originalPrice}
-                  currentPrice={staticHotel.currentPrice}
+                  name={hotel[`name_${locale}`] || hotel.name_en || hotel.name_ar}
+                  location={locationText}
+                  starsNumber={hotel.stars || 0}
+                  amenitiesNumber={Array.isArray(hotel.amenities) ? hotel.amenities.length : 0}
+                  averageRating={hotel.rating || 0}
+                  reviewsNumber={hotel.reviewsCount || 0}
+                  originalPrice={hotel.originalPrice}
+                  currentPrice={hotel.discountedPrice ?? hotel.originalPrice}
+                />
+              </div>
+            );
+          }
+
+          return (
+            (() => {
+              const cityLabel = hotel.city === 'makkah' ? (locale==='en'?'Makkah':'مكة') : (locale==='en'?'Madinah':'المدينة');
+              const addressText = hotel[`address_${locale}`] || hotel.address_en || hotel.address_ar || '';
+              const locationText = addressText ? `${cityLabel} , ${addressText}` : cityLabel;
+              return (
+                <ModernHotelCard
+                  key={hotel.id || index}
+                  hotelObj={hotel}
+                  hotelId={hotel.id}
+                  image={imageUrl}
+                  imagesNumber={imagesCount}
+                  name={hotel[`name_${locale}`] || hotel.name_en || hotel.name_ar}
+                  location={locationText}
+                  starsNumber={hotel.stars || 0}
+                  amenitiesNumber={Array.isArray(hotel.amenities) ? hotel.amenities.length : 0}
+                  averageRating={hotel.rating || 0}
+                  reviewsNumber={hotel.reviewsCount || 0}
+                  originalPrice={hotel.originalPrice}
+                  currentPrice={hotel.discountedPrice ?? hotel.originalPrice}
                 />
               );
-            });
-          })()}
-        {loadingMoreResults && <Loader />}
-        {currentResultsPage < totalResultsPages && results.length && (
-          <button
-            type="button"
-            className={classes.showMoreBtn}
-            onClick={onShowMoreClick}
-          >
-            {locale === "en" ? "Show More" : "عرض المزيد"}
-          </button>
+            })()
+          );
+        })}
+
+        {/* Thin loading indicator */}
+        {isLoadingMore && (
+          <LoadingState 
+            isLoading={true}
+            loadingText={locale === "en" ? "Loading more hotels..." : "جاري تحميل المزيد من الفنادق..."}
+            size="small"
+            color="primary"
+          />
         )}
+        
+        {/* Show original loading for API results */}
+        {loadingMoreResults && <Loader />}
       </div>
     </div>
   );

@@ -46,11 +46,15 @@ function ModernHotelCard({
   const handleBookNowClick = (e) => {
     e.stopPropagation();
     getHotelDetails(hotelId);
-    router.push("/hotel-booking");
+    router.push(`/hotel/${hotelId}`);
   };
 
   const renderStars = () => {
-    const stars = starsNumber && typeof starsNumber === 'number' ? starsNumber : 0;
+    // Prefer admin-provided stars on the hotel object; broaden fallbacks
+    const preferredRaw = (hotelObj?.stars ?? hotelObj?.starsNumber ?? starsNumber);
+    // Normalize to an integer between 0 and 5
+    const rawStars = (preferredRaw !== undefined && preferredRaw !== null) ? preferredRaw : 0;
+    const normalizedStars = Math.min(5, Math.max(0, Math.round(Number(rawStars) || 0)));
     return Array.from({ length: 5 }, (_, index) => (
       <Image
         key={index}
@@ -58,26 +62,24 @@ function ModernHotelCard({
         alt="star"
         width="14"
         height="14"
-        className={index < stars ? classes.starFilled : classes.starEmpty}
+        className={index < normalizedStars ? classes.starFilled : classes.starEmpty}
       />
     ));
   };
 
+  // Compute consistent location display from hotel object to avoid prop mismatch
+  const locationTextComputed = (() => {
+    const cityLabel = (hotelObj?.city === 'makkah')
+      ? (locale === 'en' ? 'Makkah' : 'مكة')
+      : (locale === 'en' ? 'Madinah' : 'المدينة');
+    const addressText = hotelObj?.[`address_${locale}`] || hotelObj?.address_en || hotelObj?.address_ar || '';
+    return addressText ? `${cityLabel} , ${addressText}` : cityLabel;
+  })();
+
   const getFormattedCost = () => {
-    // Use passed prices if available, otherwise calculate from cost
-    if (originalPrice && currentPrice) {
-      return {
-        current: currentPrice,
-        original: originalPrice
-      };
-    }
-    
-    const baseCost = cost && typeof cost === 'number' ? cost : 0;
-    const discountedPrice = Math.floor(baseCost * 0.85);
-    return {
-      current: discountedPrice,
-      original: baseCost
-    };
+    const current = (typeof currentPrice === 'number') ? currentPrice : (hotelObj?.discountedPrice ?? hotelObj?.originalPrice ?? 0);
+    const original = (typeof originalPrice === 'number') ? originalPrice : (hotelObj?.originalPrice ?? current);
+    return { current, original };
   };
 
   const prices = getFormattedCost();
@@ -86,11 +88,9 @@ function ModernHotelCard({
     <div className={classes.main} onClick={handleCardClick}>
       {/* Image Section */}
       <div className={classes.imageContainer}>
-        <Image
+        <img
           src={image || "/images/placeholder-hotel.jpg"}
           alt={name}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className={classes.image}
         />
         
@@ -105,8 +105,6 @@ function ModernHotelCard({
             </span>
           )}
         </div>
-
-
       </div>
 
       {/* Content Section */}
@@ -126,7 +124,7 @@ function ModernHotelCard({
             height="16" 
             className={classes.locationIcon}
           />
-          <span className={classes.locationText}>{location}</span>
+          <span className={classes.locationText}>{locationTextComputed}</span>
         </div>
 
         {/* Price and Book Button Section */}

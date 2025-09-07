@@ -1,0 +1,155 @@
+/* Loading State Container */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 40px 20px;
+}
+
+/* Overlay Styles */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlayContent {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  text-align: center;
+  max-width: 300px;
+  width: 90%;
+}
+
+/* Button Loading State */
+.buttonLoading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.buttonLoading .spinner {
+  width: 16px;
+  height: 16px;
+}
+
+/* Card Loading State */
+.cardLoading {
+  background: white;
+  border-radius: 12px;
+  padding: 40px 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  margin: 20px 0;
+}
+
+/* Table Loading State */
+.tableLoading {
+  background: white;
+  border-radius: 8px;
+  padding: 60px 20px;
+  border: 1px solid #e5e7eb;
+}
+
+/* List Loading State */
+.listLoading {
+  background: white;
+  border-radius: 8px;
+  padding: 40px 20px;
+  margin: 10px 0;
+  border: 1px solid #e5e7eb;
+}
+
+/* Skeleton Loading Animation */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Skeleton Card */
+.skeletonCard {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  margin: 10px 0;
+}
+
+.skeletonCard .skeleton {
+  height: 20px;
+  margin-bottom: 12px;
+}
+
+.skeletonCard .skeleton:last-child {
+  margin-bottom: 0;
+  width: 60%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 30px 15px;
+    min-height: 150px;
+  }
+  
+  .overlayContent {
+    padding: 30px 20px;
+    margin: 20px;
+  }
+  
+  .cardLoading,
+  .tableLoading,
+  .listLoading {
+    padding: 30px 15px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .overlay {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+  
+  .overlayContent {
+    background: #1f2937;
+    color: white;
+  }
+  
+  .cardLoading,
+  .tableLoading,
+  .listLoading {
+    background: #1f2937;
+    border-color: #374151;
+    color: white;
+  }
+  
+  .skeleton {
+    background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+  }
+}

@@ -134,7 +134,7 @@
 }
 
 .moreAmenities {
-  background: #f59e0b;
+  background: #f5bd03;
   color: white;
   padding: 4px 8px;
   border-radius: 12px;
@@ -204,7 +204,7 @@
 }
 
 .bookButton {
-  background: #f59e0b;
+  background: #f19b2d;
   color: white;
   border: none;
   padding: 8px 16px;
@@ -222,7 +222,7 @@
 }
 
 .bookButton:hover {
-  background: #d97706;
+  background: #d88725;
   box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
 }
 

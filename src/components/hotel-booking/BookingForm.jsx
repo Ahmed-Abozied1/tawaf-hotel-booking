@@ -7,6 +7,8 @@ import { useRouter, Link } from "@/i18n/routing.js";
 import axios from "axios";
 
 import CountryCodeSelector from "./CountryCodeSelector";
+import LoadingButton from "../general/LoadingButton";
+import { ProgressIndicator, FormLoadingOverlay } from "../general/loading";
 
 import GeneralContext from "@/store/general-ctx";
 
@@ -194,15 +196,15 @@ function BookingForm({ finalData, onOpenDoneModal }) {
         </Link>
       </p>
 
-      <button className={classes.bookBtn}>
-        {submitting
-          ? locale === "en"
-            ? "Booking..."
-            : "يتم الحجز..."
-          : locale === "en"
-          ? "BOOK NOW"
-          : "احجز الآن"}
-      </button>
+      <LoadingButton
+        className={classes.bookBtn}
+        loading={submitting}
+        loadingText={locale === "en" ? "Booking..." : "يتم الحجز..."}
+        variant="primary"
+        size="large"
+      >
+        {locale === "en" ? "BOOK NOW" : "احجز الآن"}
+      </LoadingButton>
     </form>
   );
 }

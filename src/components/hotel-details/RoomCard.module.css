@@ -5,18 +5,80 @@
   overflow: hidden;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   border: 1px solid #e5e7eb;
+  margin-bottom: 16px;
 }
 
 .imageContainer {
   flex-shrink: 0;
   width: 300px;
   height: 200px;
+  position: relative;
+  background: #f3f4f6;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imageContainer::before {
+  content: "🏨";
+  font-size: 48px;
+  color: #d1d5db;
+  position: absolute;
+  z-index: 0;
 }
 
 .roomImage {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: opacity 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.imageLoading {
+  opacity: 0;
+}
+
+.imageLoader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #e5e7eb;
+  border-top: 2px solid #f19b2d;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Image Count Badge */
+.imageCount {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border-radius: 12px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 3;
+}
+
+.imageCountText {
+  font-family: var(--font-poppins), sans-serif;
 }
 
 .content {
@@ -98,7 +160,7 @@
 }
 
 .bookButton {
-  background: #f59e0b;
+  background: #f19b2d;
   color: white;
   border: none;
   border-radius: 12px;
@@ -117,7 +179,7 @@
 }
 
 .bookButton:hover {
-  background: #d97706;
+  background: #d88725;
   box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
 }
 
@@ -225,6 +287,13 @@
   .imageContainer {
     width: 100%;
     height: 200px;
+  }
+  
+  .imageCount {
+    top: 6px;
+    right: 6px;
+    padding: 3px 6px;
+    font-size: 11px;
   }
   
   .content {

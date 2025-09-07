@@ -42,7 +42,7 @@ export function generateStaticParams() {
 }
 
 export default async function LocaleLayout({ children, params }) {
-  const { locale } = params;
+  const { locale } = await params;
   // Ensure that the incoming `locale` is valid
   if (!routing.locales.includes(locale)) {
     notFound();
@@ -61,9 +61,9 @@ export default async function LocaleLayout({ children, params }) {
         className={`${poppins.variable} ${tradeGothic.variable} ${alexandria.variable}`}
       >
         <NextIntlClientProvider messages={messages}>
-          <Header />
-
           <GeneralContextProvider>
+            <Header />
+            
             <HotelDetailsContextProvider>
               <HotelsContextProvider>
                 <HomeContextProvider>{children}</HomeContextProvider>

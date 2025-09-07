@@ -1,7 +1,6 @@
 "use client";
 
 import React, { createContext, useContext, useState, useRef, useEffect, useCallback } from "react";
-import { hotelsData } from "@/data/hotels";
 
 const HotelsContext = createContext();
 
@@ -24,9 +23,9 @@ export const HotelsContextProvider = ({ children, stayDetails }) => {
   const [allAmenities, setAllAmenities] = useState([]);
   const [searchFilters, setSearchFilters] = useState({
     destination: "Makkah",
-    minPrice: 65,
+    minPrice: 0,
     maxPrice: 10000,
-    rating: 1,
+    rating: 0,
     amenities: [],
   });
 
@@ -65,49 +64,66 @@ export const HotelsContextProvider = ({ children, stayDetails }) => {
     setLoadingMoreResults(page > 1 ? true : false);
 
     try {
-      // Filter hotels based on search criteria using local data
-      let filteredHotels = hotelsData.filter(hotel => {
-        // Filter by destination
-        if (hotel.city.toLowerCase() !== destinationFilterRef.current.toLowerCase()) {
-          return false;
-        }
+      const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+      const res = await fetch(`${API_BASE}/api/hotels?limit=5000&sort=rating`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const hotels = Array.isArray(data.hotels) ? data.hotels : [];
 
-        // Filter by price range
-        if (hotel.currentPrice < searchFilters.minPrice || hotel.currentPrice > searchFilters.maxPrice) {
-          return false;
-        }
+      // Map backend hotels to frontend shape
+      const toAbsolute = (url) => {
+        if (!url) return url;
+        if (url.startsWith('http')) return url;
+        if (url.startsWith('/')) return `${API_BASE}${url}`;
+        return url;
+      };
 
-        // Filter by rating
-        if (hotel.starsNumber < searchFilters.rating) {
-          return false;
-        }
+      const parsedNumber = (val, fallback = 0) => {
+        const n = typeof val === 'string' ? Number(val) : val;
+        return Number.isFinite(n) ? n : fallback;
+      };
 
-        // Filter by amenities
+      const mapped = hotels.map((h) => ({
+        id: h.id,
+        name_en: h.name_en || '',
+        name_ar: h.name_ar || '',
+        city: h.city === 'makkah' ? 'Makkah' : 'Madinah',
+        originalPrice: parsedNumber(h.originalPrice, 0),
+        discountedPrice: h.discountedPrice != null ? parsedNumber(h.discountedPrice, null) : null,
+        currentPrice: h.discountedPrice != null ? parsedNumber(h.discountedPrice, 0) : parsedNumber(h.originalPrice, 0),
+        starsNumber: h.stars ?? 0,
+        amenities: Array.isArray(h.amenities) ? h.amenities : [],
+        images: Array.isArray(h.images) ? h.images.map(toAbsolute) : [],
+        mainImage: toAbsolute(h.mainImage) || (Array.isArray(h.images) && toAbsolute(h.images[0])) || '/images/placeholder-hotel.jpg',
+        address_en: h.address_en || '',
+        address_ar: h.address_ar || ''
+      }));
+
+      // Filter
+      let filteredHotels = mapped.filter((hotel) => {
+        if (hotel.city.toLowerCase() !== destinationFilterRef.current.toLowerCase()) return false;
+        if (hotel.currentPrice < searchFilters.minPrice || hotel.currentPrice > searchFilters.maxPrice) return false;
+        if ((hotel.starsNumber || 0) < searchFilters.rating) return false;
         if (searchFilters.amenities.length > 0) {
-          const hasAllAmenities = searchFilters.amenities.every(amenity => 
-            hotel.amenities.includes(amenity)
-          );
-          if (!hasAllAmenities) {
-            return false;
-          }
+          const hasAll = searchFilters.amenities.every((a) => hotel.amenities.includes(a));
+          if (!hasAll) return false;
         }
-
         return true;
       });
 
-      // Simulate pagination
+      // Pagination (client-side)
       const itemsPerPage = 6;
       const startIndex = (page - 1) * itemsPerPage;
       const endIndex = startIndex + itemsPerPage;
       const paginatedHotels = filteredHotels.slice(startIndex, endIndex);
 
-      setSearchResults((prev) => page === 1 ? paginatedHotels : [...prev, ...paginatedHotels]);
+      setSearchResults((prev) => (page === 1 ? paginatedHotels : [...prev, ...paginatedHotels]));
       setCurrentResultsPage(page);
       setTotalResultsNumber(filteredHotels.length);
       setTotalResultsPages(Math.ceil(filteredHotels.length / itemsPerPage));
 
     } catch (error) {
-      console.error("Error searching hotels:", error);
+      console.error('Error searching hotels from API:', error);
     } finally {
       setLoadingResults(false);
       setLoadingMoreResults(false);

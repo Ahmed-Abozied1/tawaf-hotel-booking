@@ -31,7 +31,7 @@
   min-width: 56px;
   min-height: 56px;
   border-radius: 12px;
-  background: #f59e0b;
+  background: #f19b2d;
   align-self: stretch;
   display: flex;
   align-items: center;
@@ -42,7 +42,7 @@
 }
 
 .topFiltersSearchBtn:hover {
-  background: #d97706;
+  background: #d88725;
   box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
 }
 

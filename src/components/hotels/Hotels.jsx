@@ -10,12 +10,13 @@ import HotelCard from "../general/HotelCard";
 import ClickOutsideWrapper from "../general/ClickOutsideWrapper";
 import HotelResults from "./HotelResults";
 import SideFilters from "./SideFilters";
+import LoadingState from "../general/LoadingState";
 
 import GeneralContext from "@/store/general-ctx";
 import HotelsContext from "@/store/hotels-ctx";
 
 function Hotels({ initialDestination = "Makkah" }) {
-  const { storeStayDetails } = useContext(GeneralContext);
+  const { storeStayDetails, stayDetails } = useContext(GeneralContext);
   const {
     handleSearchHotels,
     searchResults,
@@ -28,11 +29,15 @@ function Hotels({ initialDestination = "Makkah" }) {
   const locale = useLocale();
   const [sideFiltersOpen, setSideFiltersOpen] = useState(false);
 
-  // تحديث الوجهة عند تحميل الصفحة
+  // تحديد الوجهة المختارة من الهيدر إن وُجدت، وإلا استخدم القيمة الافتراضية
+  const selectedDestination = (stayDetails?.destination || initialDestination);
+
+  // عند الدخول لصفحة الفنادق: طبّق فلتر الوجهة المختارة ثم نفّذ البحث
   useEffect(() => {
-    handleAddSearchFilter("destination", initialDestination);
+    handleAddSearchFilter("destination", selectedDestination);
     handleSearchHotels();
-  }, [initialDestination]); // Removed dependencies that cause infinite loop
+    // نعتمد على selectedDestination حتى لو تغيرت من الصفحة الرئيسية
+  }, [selectedDestination]);
 
   const handleToggleSideFilters = () => {
     setSideFiltersOpen((prev) => !prev);

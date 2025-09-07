@@ -23,15 +23,6 @@ function About() {
         {t("howWeUseDetails")}
       </p>
 
-      <h2 className={classes.subTitle}>{t("logFiles")}</h2>
-      <p className={classes.content} style={{ whiteSpace: "pre-line" }}>
-        {t("logFilesDetails")}
-      </p>
-
-      <h2 className={classes.subTitle}>{t("gdpr")}</h2>
-      <p className={classes.content} style={{ whiteSpace: "pre-line" }}>
-        {t("gdprDetails")}
-      </p>
 
       <h2 className={classes.subTitle}>{t("children")}</h2>
       <p className={classes.content} style={{ whiteSpace: "pre-line" }}>

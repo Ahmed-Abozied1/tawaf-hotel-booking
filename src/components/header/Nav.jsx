@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import SwitchLang from "./Action/SwitchLang";
 
-function Nav({ onNavItemClick, dark = false }) {
+function Nav({ onNavItemClick, dark = false, showLang = true }) {
   const [currentPage, setCurrentPage] = useState("");
   const locale = useLocale();
   const trans = useTranslations("Header.nav");
@@ -22,7 +22,9 @@ function Nav({ onNavItemClick, dark = false }) {
 
   return (
     <nav className={classes.main}>
-      <SwitchLang className={classes.langSwitcher} onClick={onNavItemClick} dark={dark} />
+      {showLang && (
+        <SwitchLang className={classes.langSwitcher} onClick={onNavItemClick} dark={dark} />
+      )}
       <Link
         href="/"
         className={`${classes.navItem} ${
@@ -41,15 +43,7 @@ function Nav({ onNavItemClick, dark = false }) {
       >
         {trans("hotels")}
       </Link>
-      <Link
-        href="/#home-page-reviews"
-        className={`${classes.navItem} ${
-          currentPage === "#home-page-reviews" ? classes.active : ""
-        }`}
-        onClick={onNavItemClick}
-      >
-        {trans("reviews")}
-      </Link>
+      {/* Removed reviews link from navbar as requested */}
       <Link
         href="/about"
         className={`${classes.navItem} ${
@@ -60,7 +54,7 @@ function Nav({ onNavItemClick, dark = false }) {
         {trans("about")}
       </Link>
       <Link
-        href="https://wa.me/96596982403"
+        href="https://wa.me/966501874525"
         target="_blank"
         className={classes.navItem}
         onClick={onNavItemClick}

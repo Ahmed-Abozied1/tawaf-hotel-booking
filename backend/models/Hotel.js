@@ -6,8 +6,9 @@ const roomSchema = new mongoose.Schema({
   name_ar: { type: String, required: true },
   description_en: { type: String, required: true },
   description_ar: { type: String, required: true },
-  price: { type: Number, required: true },
+  price: { type: Number },
   originalPrice: { type: Number },
+  discountedPrice: { type: Number },
   discount: { type: Number, default: 0 },
   capacity: {
     adults: { type: Number, required: true },
@@ -31,10 +32,8 @@ const hotelSchema = new mongoose.Schema({
   },
   address_en: { type: String, required: true },
   address_ar: { type: String, required: true },
-  location: {
-    latitude: { type: Number, required: true },
-    longitude: { type: Number, required: true }
-  },
+  // location removed in favor of locationLink
+  locationLink: { type: String },
   distanceFromHaram: { type: Number }, // in meters
   rating: { type: Number, min: 0, max: 5, default: 0 },
   reviewsCount: { type: Number, default: 0 },
@@ -42,10 +41,19 @@ const hotelSchema = new mongoose.Schema({
   images: [{ type: String }],
   mainImage: { type: String },
   amenities: [{ type: String }],
+  amenitiesWithImages: [{
+    name_ar: { type: String, required: true },
+    name_en: { type: String, required: true },
+    image: { type: String, required: true }
+  }],
   rooms: [roomSchema],
+  originalPrice: { type: Number },
+  discountedPrice: { type: Number },
+  discount: { type: Number, default: 0 },
+  createdBy: { type: String, default: 'unknown' },
   priceRange: {
-    min: { type: Number, required: true },
-    max: { type: Number, required: true }
+    min: { type: Number },
+    max: { type: Number }
   },
   isActive: { type: Boolean, default: true },
   isFeatured: { type: Boolean, default: false },

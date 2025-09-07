@@ -20,8 +20,8 @@ function Footer() {
                 className={classes.logo}
                 src="/icons/logo.svg"
                 alt="logo"
-                width="120"
-                height="40"
+                width="150"
+                height="50"
               />
             </Link>
             <p className={classes.companyDescription}>
@@ -83,7 +83,7 @@ function Footer() {
             <ul className={classes.linksList}>
               <li>
                 <Link href="tel:+966501874525" className={classes.footerLink}>
-                  966501874525+
+                  +966501874525
                 </Link>
               </li>
               <li>

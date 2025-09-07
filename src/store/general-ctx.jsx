@@ -36,6 +36,24 @@ export function GeneralContextProvider({ children }) {
   const [bookedHotel, setBookedHotel] = useState(null);
 
   useEffect(() => {
+    // On hard reload of the homepage, clear stored stayDetails so dates reset
+    try {
+      const pathname = typeof window !== "undefined" ? window.location.pathname : "";
+      const isHomepage = /^\/(ar|en)?\/?$/.test(pathname);
+      let isReload = false;
+      try {
+        const nav = performance.getEntriesByType("navigation")[0];
+        isReload = nav && nav.type === "reload";
+      } catch (_) {
+        // Fallback for older browsers
+        // 1 === TYPE_RELOAD
+        isReload = typeof performance !== "undefined" && performance.navigation && performance.navigation.type === 1;
+      }
+      if (isHomepage && isReload) {
+        localStorage.removeItem("stayDetails");
+      }
+    } catch (_) {}
+
     setFavourites(
       localStorage.getItem("favourites")
         ? JSON.parse(localStorage.getItem("favourites"))
@@ -85,6 +103,14 @@ export function GeneralContextProvider({ children }) {
       );
       stayDet.nightsNumber = nightsNumber;
     }
+    // Avoid unnecessary state updates if nothing changed
+    try {
+      const prevStr = JSON.stringify(stayDetails);
+      const nextStr = JSON.stringify(stayDet);
+      if (prevStr === nextStr) {
+        return;
+      }
+    } catch (_) {}
 
     setStayDetails(stayDet);
     localStorage.setItem("stayDetails", JSON.stringify(stayDet));

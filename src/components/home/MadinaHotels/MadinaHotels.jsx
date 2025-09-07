@@ -14,14 +14,12 @@ import Loader from "@/components/general/Loader";
 import HomeContext from "@/store/home-ctx";
 import GeneralContext from "@/store/general-ctx";
 import HotelsContext from "@/store/hotels-ctx";
-import HotelDetailsContext from "@/store/hotel-details-ctx";
 
 function MadinaHotels() {
   const { madinaSectionHotels, madinaSectionTitle, madinaSectionDescription } =
     useContext(HomeContext);
   const { stayDetails, storeStayDetails } = useContext(GeneralContext);
   const { addSearchFilter } = useContext(HotelsContext);
-  const { getHotelDetails } = useContext(HotelDetailsContext);
   const locale = useLocale();
   const router = useRouter();
   const t = useTranslations("HomePage.Hotels");
@@ -65,8 +63,7 @@ function MadinaHotels() {
                   cost={hotel.price}
                   discountPrice={hotel.discount_price}
                   onClick={() => {
-                    getHotelDetails(hotel.id);
-                    router.push("/hotel-details");
+                    router.push(`/hotel/${hotel.id}`);
                   }}
                 />
               );

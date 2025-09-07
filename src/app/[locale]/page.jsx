@@ -17,7 +17,7 @@ export default function Home() {
       <BestChoices />
 
       <Link
-        href="https://wa.me/96596982403"
+        href="https://wa.me/966501874525"
         target="_blank"
         className="whatsapp-floating-icon"
       >

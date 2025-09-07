@@ -1,8 +1,9 @@
 import { unstable_setRequestLocale } from "next-intl/server";
 import Hotels from "@/components/hotels/Hotels";
 
-function HotelsPage({ params }) {
-  unstable_setRequestLocale(params.locale);
+async function HotelsPage({ params }) {
+  const { locale } = await params;
+  unstable_setRequestLocale(locale);
 
   return (
     <div className="hotel-booking-page">

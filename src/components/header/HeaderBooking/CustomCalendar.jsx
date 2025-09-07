@@ -5,9 +5,9 @@ import { useLocale } from "next-intl";
 import classes from "./CustomCalendar.module.css";
 import Image from "next/image";
 
-function CustomCalendar({ value, onChange, minDate, placeholder }) {
+function CustomCalendar({ value, onChange, minDate, placeholder, onOpenChange, forceOpen = false, hideTrigger = false, inline = false, canOpen = true, onBlockedOpen }) {
   const locale = useLocale();
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(forceOpen);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const calendarRef = useRef(null);
 
@@ -16,12 +16,20 @@ function CustomCalendar({ value, onChange, minDate, placeholder }) {
     const handleClickOutside = (event) => {
       if (calendarRef.current && !calendarRef.current.contains(event.target)) {
         setIsOpen(false);
+        if (onOpenChange) onOpenChange(false);
       }
     };
 
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  }, [onOpenChange]);
+
+  // Sync open state with forceOpen prop
+  useEffect(() => {
+    if (forceOpen) {
+      setIsOpen(true);
+    }
+  }, [forceOpen]);
 
   // Format display date (always Gregorian)
   const formatDisplayDate = (dateValue) => {
@@ -97,15 +105,31 @@ function CustomCalendar({ value, onChange, minDate, placeholder }) {
 
   // Handle date selection
   const handleDateSelect = (date) => {
-    const dateString = date.toISOString().split('T')[0];
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const dateString = `${year}-${month}-${day}`; // local date, no timezone shift
     onChange(dateString);
     setIsOpen(false);
+    if (onOpenChange) onOpenChange(false);
   };
 
   // Check if date is disabled
   const isDateDisabled = (date) => {
-    if (!minDate) return false;
-    return date < new Date(minDate);
+    // For check-in (no minDate), disallow past days
+    if (!minDate) {
+      return date < today;
+    }
+    // Parse minDate (expected YYYY-MM-DD) as local date to avoid TZ shifts
+    if (typeof minDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(minDate)) {
+      const [y, m, d] = minDate.split('-').map(Number);
+      const minLocal = new Date(y, m - 1, d);
+      // Disallow selecting the same day or before
+      return date <= minLocal;
+    }
+    // Fallback for Date objects
+    const min = new Date(minDate);
+    return date <= min;
   };
 
   // Check if date is today
@@ -127,40 +151,52 @@ function CustomCalendar({ value, onChange, minDate, placeholder }) {
   };
 
   const toggleCalendar = () => {
-    setIsOpen(!isOpen);
-    if (!isOpen && value) {
+    if (!canOpen) {
+      if (onBlockedOpen) onBlockedOpen();
+      return;
+    }
+    if (hideTrigger) return;
+    const nextOpen = !isOpen;
+    setIsOpen(nextOpen);
+    if (onOpenChange) onOpenChange(nextOpen);
+    if (nextOpen && value) {
       setCurrentMonth(new Date(value));
     }
   };
 
   const days = getDaysInMonth();
+  const today = new Date(); today.setHours(0,0,0,0);
   const weekDays = locale === 'ar' 
     ? ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س']
     : ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 
   return (
-    <div className={classes.main} ref={calendarRef}>
-      <div className={classes.trigger} onClick={toggleCalendar}>
-        <Image 
-          src="/icons/calendar-modern.svg" 
-          alt="calendar" 
-          width="18" 
-          height="18" 
-          className={classes.icon}
-        />
-        <span className={`${classes.dateText} ${!value ? classes.placeholder : ''}`}>
-          {formatDisplayDate(value)}
-        </span>
-        <Image 
-          src="/icons/chevron-down.svg" 
-          alt="select date" 
-          width="12" 
-          height="12" 
-          className={`${classes.chevron} ${isOpen ? classes.open : ''}`}
-        />
-      </div>
+    <div className={`${classes.main} ${inline ? classes.inline : ''}`} ref={calendarRef}>
+      {!hideTrigger && (
+        <div className={classes.trigger} onClick={toggleCalendar}>
+          <Image 
+            src="/icons/calendar-modern.svg" 
+            alt="calendar" 
+            width="18" 
+            height="18" 
+            className={classes.icon}
+          />
+          <span className={`${classes.dateText} ${!value ? classes.placeholder : ''}`}>
+            {formatDisplayDate(value)}
+          </span>
+          <Image 
+            src="/icons/chevron-down.svg" 
+            alt="select date" 
+            width="12" 
+            height="12" 
+            className={`${classes.chevron} ${isOpen ? classes.open : ''}`}
+          />
+        </div>
+      )}
 
-      {isOpen && (
+      {/* Removed gray backdrop overlay to prevent dimming effect on open */}
+
+      {(forceOpen || isOpen) && (
         <div className={classes.calendar}>
           <div className={classes.header}>
             <button 

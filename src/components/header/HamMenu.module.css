@@ -13,6 +13,10 @@
   right: -50vw;
 
   transition: right 0.4s ease;
+
+  /* Make inner layout vertical so bottomLang can stick at bottom via margin-top:auto */
+  display: flex;
+  flex-direction: column;
 }
 
 .main.active {
@@ -45,7 +49,7 @@ html:has(.main.active) {
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
 .closeBtnContainer {
@@ -69,17 +73,43 @@ html:has(.main.active) {
 }
 
 .switchLangBtn {
+  width: 100%;
+  height: 37px;
+  min-height: 37px;
+  border-radius: 10px;
+  background-color: #f6f7f9;
+  color: #6a6963 !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
   padding: 0;
+
+  /* typography to match nav items */
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17.07px;
 }
 
-.switchLangBtn > * {
-  font-size: 9.33px !important;
+.switchLangBtn * {
+  font-family: var(--font-poppins) !important;
+  font-size: 14px !important;
   font-weight: 600 !important;
-  line-height: 11.38px !important;
+  line-height: 17.07px !important;
 }
 
 .main nav {
   display: flex;
+}
+
+.bottomLang {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
 }
 
 @media (max-width: 1150px) {

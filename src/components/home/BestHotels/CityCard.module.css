@@ -1,6 +1,6 @@
 .main {
   position: relative;
-  height: 320px;
+  height: 280px;
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
@@ -115,7 +115,7 @@
 /* Responsive */
 @media (max-width: 768px) {
   .main {
-    height: 280px;
+    height: 240px;
   }
   
   .content {
@@ -149,7 +149,7 @@
 
 @media (max-width: 590px) {
   .main {
-    height: 240px;
+    height: 210px;
   }
   
   .content {

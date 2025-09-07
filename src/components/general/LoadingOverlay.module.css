@@ -1,0 +1,252 @@
+/* Loading Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Content Container */
+.content {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Spinner Container */
+.spinnerContainer {
+  margin-bottom: 24px;
+}
+
+/* Text Container */
+.textContainer {
+  margin-bottom: 24px;
+}
+
+.mainText {
+  font-size: 18px;
+  font-weight: 600;
+  color: #374151;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+.subText {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Progress Container */
+.progressContainer {
+  margin-bottom: 24px;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #f19b2d 0%, #d88725 100%);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  animation: progressShimmer 2s infinite;
+}
+
+@keyframes progressShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.progressText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+/* Cancel Button */
+.cancelButton {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelButton:hover {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+}
+
+.cancelButton:active {
+  transform: translateY(1px);
+}
+
+/* Overlay Variants */
+.pageOverlay {
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.pageOverlay .content {
+  padding: 60px 40px;
+  max-width: 500px;
+}
+
+.pageOverlay .mainText {
+  font-size: 20px;
+}
+
+.apiOverlay {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.apiOverlay .content {
+  padding: 32px;
+  max-width: 350px;
+}
+
+.uploadOverlay {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.uploadOverlay .content {
+  padding: 36px;
+  max-width: 380px;
+}
+
+.formOverlay {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.formOverlay .content {
+  padding: 28px;
+  max-width: 320px;
+}
+
+.formOverlay .mainText {
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content {
+    padding: 32px 24px;
+    margin: 20px;
+  }
+  
+  .mainText {
+    font-size: 16px;
+  }
+  
+  .subText {
+    font-size: 13px;
+  }
+  
+  .pageOverlay .content {
+    padding: 40px 24px;
+  }
+  
+  .pageOverlay .mainText {
+    font-size: 18px;
+  }
+  
+  .apiOverlay .content {
+    padding: 24px 20px;
+  }
+  
+  .uploadOverlay .content {
+    padding: 28px 20px;
+  }
+  
+  .formOverlay .content {
+    padding: 24px 20px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .overlay {
+    background: rgba(0, 0, 0, 0.8);
+  }
+  
+  .content {
+    background: #1f2937;
+    border-color: #374151;
+  }
+  
+  .mainText {
+    color: #f3f4f6;
+  }
+  
+  .subText {
+    color: #9ca3af;
+  }
+  
+  .progressBar {
+    background: #374151;
+  }
+  
+  .progressText {
+    color: #9ca3af;
+  }
+  
+  .cancelButton {
+    background: #374151;
+    color: #f3f4f6;
+    border-color: #4b5563;
+  }
+  
+  .cancelButton:hover {
+    background: #4b5563;
+    border-color: #6b7280;
+  }
+}

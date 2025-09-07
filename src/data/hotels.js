@@ -1,6 +1,90 @@
 // بيانات الفنادق الثابتة
 export const hotelsData = [
-  // فنادق مكة
+  // فنادق "أفضل الخيارات" - مكة
+  {
+    id: "voco-hotel",
+    name_ar: "فندق فوكو",
+    name_en: "Voco Hotel",
+    location_ar: "شارع إبراهيم الخليل، المسفلة، مكة المكرمة",
+    location_en: "Ibrahim Al Khalil Street, Al Masfala, Makkah",
+    city: "Makkah",
+    starsNumber: 5,
+    originalPrice: 185,
+    currentPrice: 175,
+    image: "/images/voco.webp",
+    lat: 21.4225,
+    lng: 39.8262,
+    description_ar: "فندق فوكو مكة يقع على بعد 1500 متر من المسجد الحرام تحديدا شارع ابراهيم الخليل يصنف الفندق 5 نجوم ويوفر خدمة النقل المجانى للحرم",
+    description_en: "Voco Hotel Makkah is located 1500 meters from the Holy Mosque, specifically on Ibrahim Al Khalil Street. The hotel is classified as 5 stars and provides free transportation service to the Haram.",
+    amenities: ["wifi", "pool", "parking", "restaurant", "gym", "room_service", "haram_shuttle"],
+    amenitiesWithImages: [
+      {
+        name_ar: "واي فاي مجاني",
+        name_en: "Free WiFi",
+        image: "https://res.cloudinary.com/demo/image/upload/v1234567890/wifi-icon.png"
+      },
+      {
+        name_ar: "حمام سباحة",
+        name_en: "Swimming Pool",
+        image: "https://res.cloudinary.com/demo/image/upload/v1234567890/pool-icon.png"
+      },
+      {
+        name_ar: "موقف سيارات",
+        name_en: "Car Parking",
+        image: "https://res.cloudinary.com/demo/image/upload/v1234567890/parking-icon.png"
+      },
+      {
+        name_ar: "مطعم",
+        name_en: "Restaurant",
+        image: "https://res.cloudinary.com/demo/image/upload/v1234567890/restaurant-icon.png"
+      },
+      {
+        name_ar: "صالة رياضية",
+        name_en: "Gym",
+        image: "https://res.cloudinary.com/demo/image/upload/v1234567890/gym-icon.png"
+      },
+      {
+        name_ar: "نقل للحرم",
+        name_en: "Haram Shuttle",
+        image: "https://res.cloudinary.com/demo/image/upload/v1234567890/shuttle-icon.png"
+      }
+    ]
+  },
+  {
+    id: "address-hotel",
+    name_ar: "فندق العنوان جبل عمر",
+    name_en: "Address Jabal Omar Hotel",
+    location_ar: "جبل عمر",
+    location_en: "Jabal Omar",
+    city: "Makkah",
+    starsNumber: 5,
+    originalPrice: 850,
+    currentPrice: 700,
+    image: "/images/address.jpg",
+    lat: 21.4200,
+    lng: 39.8300,
+    description_ar: "فندق العنوان جبل عمر يوفر إقامة فاخرة في قلب مكة المكرمة مع إطلالة رائعة على المسجد الحرام",
+    description_en: "Address Jabal Omar Hotel provides luxury accommodation in the heart of Makkah with stunning views of the Holy Mosque",
+    amenities: ["wifi", "pool", "parking", "restaurant", "gym", "room_service", "haram_shuttle", "spa", "fitness"]
+  },
+  {
+    id: "holiday-hotel",
+    name_ar: "فندق هوليداي إن",
+    name_en: "Holiday Inn Hotel",
+    location_ar: "العزيزية - مكة المكرمة",
+    location_en: "Al Aziziyah - Makkah",
+    city: "Makkah",
+    starsNumber: 4,
+    originalPrice: 165,
+    currentPrice: 155,
+    image: "/images/holiday.jpg",
+    lat: 21.4180,
+    lng: 39.8280,
+    description_ar: "فندق هوليداي إن يوفر إقامة مريحة في منطقة العزيزية مع خدمة مميزة وموقع استراتيجي",
+    description_en: "Holiday Inn Hotel provides comfortable accommodation in Al Aziziyah area with excellent service and strategic location",
+    amenities: ["wifi", "parking", "restaurant", "room_service", "haram_shuttle", "fitness"]
+  },
+  // فنادق مكة الأصلية
   {
     id: 1,
     name_ar: "فندق فوكو مكة",
@@ -147,16 +231,15 @@ export const getHotelById = (id) => {
   console.log("Type of ID:", typeof id);
   console.log("Available IDs:", hotelsData.map(hotel => hotel.id));
   
-  // Ensure id is a number
-  const numericId = typeof id === 'string' ? parseInt(id, 10) : id;
-  console.log("Converted numeric ID:", numericId);
+  // First try to find by exact ID (string or number)
+  let hotel = hotelsData.find(hotel => hotel.id === id);
   
-  if (isNaN(numericId)) {
-    console.error("Invalid ID provided:", id);
-    return null;
+  // If not found and ID is a string that looks like a number, try parsing it
+  if (!hotel && typeof id === 'string' && !isNaN(parseInt(id, 10))) {
+    const numericId = parseInt(id, 10);
+    hotel = hotelsData.find(hotel => hotel.id === numericId);
   }
   
-  const hotel = hotelsData.find(hotel => hotel.id === numericId);
   console.log("Hotel found:", hotel);
   
   return hotel;

@@ -6,7 +6,7 @@
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   cursor: initial;
 
-  z-index: 99;
+  z-index: 1000000;
   position: absolute;
   top: calc(100% + 10px);
   left: 50%;
@@ -15,6 +15,26 @@
 
 .calendar {
   font-family: inherit;
+}
+
+/* Direct calendar styles for selected dates */
+.calendar :global(.react-calendar__tile--active) {
+  background-color: rgba(245, 189, 3, 0.8) !important;
+  color: black !important;
+  font-weight: 600;
+  border: 2px solid rgba(245, 189, 3, 1) !important;
+}
+
+.calendar :global(.react-calendar__tile--now) {
+  background-color: rgba(245, 189, 3, 0.3) !important;
+  color: black !important;
+  font-weight: 500;
+  border: 1px solid rgba(245, 189, 3, 0.6) !important;
+}
+
+.calendar :global(.react-calendar__tile--active:hover) {
+  background-color: rgba(245, 189, 3, 0.9) !important;
+  color: black !important;
 }
 
 .tileClassName {
@@ -33,14 +53,107 @@
   color: white;
 }
 
+/* Selected date styles */
+.tileClassName:global(.react-calendar__tile--active) {
+  background-color: rgba(245, 189, 3, 0.8) !important;
+  color: black !important;
+  font-weight: 600;
+}
+
+.tileClassName:global(.react-calendar__tile--now) {
+  background-color: rgba(245, 189, 3, 0.3) !important;
+  color: black !important;
+  font-weight: 500;
+}
+
+/* Hover on selected date */
+.tileClassName:global(.react-calendar__tile--active):hover {
+  background-color: rgba(245, 189, 3, 0.9) !important;
+  color: black !important;
+}
+
+/* Additional styles for better visibility */
+.tileClassName:global(.react-calendar__tile--active) {
+  background-color: rgba(245, 189, 3, 0.8) !important;
+  color: black !important;
+  font-weight: 600;
+  border: 2px solid rgba(245, 189, 3, 1) !important;
+}
+
+/* Today's date */
+.tileClassName:global(.react-calendar__tile--now) {
+  background-color: rgba(245, 189, 3, 0.3) !important;
+  color: black !important;
+  font-weight: 500;
+  border: 1px solid rgba(245, 189, 3, 0.6) !important;
+}
+
 @media (max-width: 590px) {
   .calendarDropdown {
-    width: 290px;
-    max-width: 290px;
-    padding: 5px;
+    width: 90vw;
+    max-width: 380px;
+    padding: 12px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000000;
   }
 
   .tileClassName {
     font-size: 11px;
   }
+}
+
+/* Global calendar styles to ensure selected dates are black */
+:global(.react-calendar__tile--active) {
+  background-color: rgba(245, 189, 3, 0.8) !important;
+  color: black !important;
+  font-weight: 600 !important;
+  border: 2px solid rgba(245, 189, 3, 1) !important;
+}
+
+:global(.react-calendar__tile--now) {
+  background-color: rgba(245, 189, 3, 0.3) !important;
+  color: black !important;
+  font-weight: 500 !important;
+  border: 1px solid rgba(245, 189, 3, 0.6) !important;
+}
+
+:global(.react-calendar__tile--active:hover) {
+  background-color: rgba(245, 189, 3, 0.9) !important;
+  color: black !important;
+}
+
+/* Additional specific styles for abbr tags */
+.calendar :global(.react-calendar__tile--active abbr) {
+  color: black !important;
+}
+
+.calendar :global(.react-calendar__tile--now abbr) {
+  color: black !important;
+}
+
+.calendar :global(.react-calendar__tile--active:hover abbr) {
+  color: black !important;
+}
+
+/* Additional styles for all calendar types */
+.calendar :global(.react-calendar__tile--active) {
+  background-color: rgba(245, 189, 3, 0.8) !important;
+  color: black !important;
+  font-weight: 600 !important;
+  border: 2px solid rgba(245, 189, 3, 1) !important;
+}
+
+.calendar :global(.react-calendar__tile--now) {
+  background-color: rgba(245, 189, 3, 0.3) !important;
+  color: black !important;
+  font-weight: 500 !important;
+  border: 1px solid rgba(245, 189, 3, 0.6) !important;
+}
+
+.calendar :global(.react-calendar__tile--active:hover) {
+  background-color: rgba(245, 189, 3, 0.9) !important;
+  color: black !important;
 }

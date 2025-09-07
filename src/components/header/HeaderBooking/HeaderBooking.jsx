@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect, useRef } from "react";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
 import classes from "./HeaderBooking.module.css";
@@ -11,6 +11,7 @@ import ModernDateInput from "./ModernDateInput";
 import DiscountCodeInput from "./DiscountCodeInput";
 
 import GeneralContext from "@/store/general-ctx";
+import Modal from "@/components/general/Modal";
 import HotelsContext from "@/store/hotels-ctx";
 
 function HeaderBooking() {
@@ -26,6 +27,9 @@ function HeaderBooking() {
     checkOut: "",
     discountCode: ""
   });
+  const [showDatesModal, setShowDatesModal] = useState(false);
+  const [blockedModal, setBlockedModal] = useState(false);
+  const syncingFromContextRef = useRef(false);
 
   const handleDestinationChange = (destination) => {
     setBookingData(prev => ({ ...prev, destination }));
@@ -33,11 +37,60 @@ function HeaderBooking() {
 
   const handleCheckInChange = (checkIn) => {
     setBookingData(prev => ({ ...prev, checkIn }));
+    
+    // Save to context immediately
+    storeStayDetails({
+      ...stayDetails,
+      checkIn,
+      checkOut: stayDetails?.checkOut || "",
+      destination: stayDetails?.destination || "Makkah",
+      nightsNumber: stayDetails?.nightsNumber || 1,
+      roomsGuests: stayDetails?.roomsGuests || { adults: 1, rooms: 1, children: 0, childrenAges: [] }
+    });
   };
 
   const handleCheckOutChange = (checkOut) => {
     setBookingData(prev => ({ ...prev, checkOut }));
+    
+    // Save to context immediately
+    storeStayDetails({
+      ...stayDetails,
+      checkIn: stayDetails?.checkIn || "",
+      checkOut,
+      destination: stayDetails?.destination || "Makkah",
+      nightsNumber: stayDetails?.nightsNumber || 1,
+      roomsGuests: stayDetails?.roomsGuests || { adults: 1, rooms: 1, children: 0, childrenAges: [] }
+    });
   };
+
+  // Note: We only push changes to context when the user clicks search to avoid feedback loops
+
+  // Sync changes coming from other places (e.g., BookingModal) back into the header inputs
+  useEffect(() => {
+    if (!stayDetails) return;
+    syncingFromContextRef.current = true;
+    setBookingData((prev) => {
+      const next = {
+        ...prev,
+        destination: stayDetails.destination ?? prev.destination,
+        checkIn: stayDetails.checkIn ?? "",
+        checkOut: stayDetails.checkOut ?? "",
+      };
+
+      if (
+        next.destination === prev.destination &&
+        next.checkIn === prev.checkIn &&
+        next.checkOut === prev.checkOut
+      ) {
+        return prev;
+      }
+      return next;
+    });
+    // Release the guard on next tick to avoid immediate feedback loop
+    Promise.resolve().then(() => {
+      syncingFromContextRef.current = false;
+    });
+  }, [stayDetails]);
 
   const handleDiscountCodeChange = (discountCode) => {
     setBookingData(prev => ({ ...prev, discountCode }));
@@ -46,11 +99,7 @@ function HeaderBooking() {
   const handleSearch = () => {
     // Validate dates
     if (!bookingData.checkIn || !bookingData.checkOut) {
-      alert(
-        locale === "en"
-          ? "Please select check-in and check-out dates."
-          : "يرجى اختيار تاريخ الوصول والمغادرة."
-      );
+      setShowDatesModal(true);
       return;
     }
 
@@ -68,30 +117,32 @@ function HeaderBooking() {
       return;
     }
 
-    // Store stay details
-    const stayDetailsData = {
+    // Store stay details with calculated nights
+    storeStayDetails({
       destination: bookingData.destination,
       checkIn: bookingData.checkIn,
       checkOut: bookingData.checkOut,
       nightsNumber,
-      roomsGuests: {
-        adults: 1,
-        rooms: 1,
-        children: 0,
-        childrenAges: []
-      }
-    };
+      roomsGuests: stayDetails?.roomsGuests || { adults: 1, rooms: 1, children: 0, childrenAges: [] }
+    });
 
-    storeStayDetails(stayDetailsData);
-    
-    // Search for hotels
-    handleSearchHotels();
-    router.push("/hotels");
+    // Search hotels
+    handleSearchHotels(bookingData.destination, bookingData.checkIn, bookingData.checkOut);
   };
 
   return (
     <div className={classes.main}>
       <div className={classes.container}>
+        {(showDatesModal || blockedModal) && (
+          <Modal 
+            title={locale === "en" ? (blockedModal ? "Action blocked" : "Missing Dates") : (blockedModal ? "تنبيه" : "البيانات ناقصة")}
+            message={blockedModal
+              ? (locale === 'en' ? 'Please choose check-in first' : 'يرجى اختيار تاريخ الوصول أولاً')
+              : (locale === "en" ? "Please select check-in and check-out dates!" : "يرجى اختيار تاريخ الوصول والمغادرة!")}
+            confirmText={locale === "en" ? "OK" : "حسناً"}
+            onClose={() => { setShowDatesModal(false); setBlockedModal(false); }}
+          />
+        )}
         <DestinationInput 
           value={bookingData.destination}
           onChange={handleDestinationChange}
@@ -110,6 +161,7 @@ function HeaderBooking() {
           onChange={handleCheckOutChange}
           placeholder={locale === "en" ? "Select date" : "اختر التاريخ"}
           minDate={bookingData.checkIn}
+          onBlockedOpen={() => setBlockedModal(true)}
         />
         
         <DiscountCodeInput 

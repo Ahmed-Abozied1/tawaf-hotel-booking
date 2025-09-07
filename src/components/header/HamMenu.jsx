@@ -17,14 +17,16 @@ function HamMenu({ show, onClose }) {
       />
       <div className={`${classes.main} ${show ? classes.active : ""}`}>
         <div className={classes.head}>
-          <SwitchLang className={classes.switchLangBtn} onClick={onClose} />
           <span className={classes.closeBtnContainer} onClick={onClose}>
             <Image src="/icons/close.png" alt="close" width="15" height="15" />
           </span>
         </div>
         
+        <Nav onNavItemClick={onClose} dark={true} showLang={false} />
 
-        <Nav onNavItemClick={onClose} dark={true} />
+        <div className={classes.bottomLang}>
+          <SwitchLang className={classes.switchLangBtn} onClick={onClose} />
+        </div>
       </div>
     </>
   );

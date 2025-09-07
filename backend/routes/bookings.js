@@ -7,6 +7,8 @@ const RamadanOffer = require('../models/RamadanOffer');
 // POST /api/booknows - Create new booking
 router.post('/', async (req, res) => {
   try {
+    console.log('📥 Received booking request:', req.body);
+    
     const {
       fullname,
       phonenumber,
@@ -21,12 +23,23 @@ router.post('/', async (req, res) => {
       age_child,
       room_id,
       offer_id,
-      totalprice
+      totalprice,
+      hotel_id: bodyHotelId
     } = req.body;
+
+    console.log('🔍 Extracted data:', {
+      fullname,
+      phonenumber,
+      room_id,
+      offer_id,
+      bodyHotelId,
+      totalprice
+    });
 
     // Basic validation
     if (!fullname || !phonenumber || !check_in_en || !check_out_en || 
         !numberofadult || !numberofroom || !totalprice) {
+      console.log('❌ Missing required fields');
       return res.status(400).json({
         success: false,
         message: 'Missing required booking information'
@@ -38,23 +51,44 @@ router.post('/', async (req, res) => {
 
     // Determine booking type and get hotel_id
     if (room_id) {
+      console.log('🔍 Room booking detected, looking for hotel with room_id:', room_id);
       // Room booking
-      const hotel = await Hotel.findOne({ 
+      const hotel = await Hotel.findOne({
         'rooms.id': room_id,
-        isActive: true 
+        isActive: true
       });
-      
-      if (!hotel) {
-        return res.status(404).json({
-          success: false,
-          message: 'Room not found'
+
+      console.log('🔍 Hotel found for room:', hotel ? 'Yes' : 'No');
+      if (hotel) {
+        console.log('🔍 Hotel details:', {
+          id: hotel.id,
+          name_en: hotel.name_en,
+          name_ar: hotel.name_ar,
+          roomsCount: hotel.rooms?.length || 0
         });
       }
-      
-      hotel_id = hotel.id;
-      bookingType = 'room';
-      
+
+      if (!hotel) {
+        // fallback: accept direct hotel_id if provided
+        if (bodyHotelId) {
+          console.log('🔍 Using fallback hotel_id:', bodyHotelId);
+          hotel_id = bodyHotelId;
+          bookingType = 'room';
+        } else {
+          console.log('❌ Room not found and no fallback hotel_id');
+          return res.status(404).json({
+            success: false,
+            message: 'Room not found'
+          });
+        }
+      } else {
+        hotel_id = hotel.id;
+        bookingType = 'room';
+        console.log('✅ Using hotel_id from room lookup:', hotel_id);
+      }
+
     } else if (offer_id) {
+      console.log('🔍 Offer booking detected, looking for offer:', offer_id);
       // Offer booking
       const offer = await RamadanOffer.findOne({ 
         id: offer_id,
@@ -64,6 +98,7 @@ router.post('/', async (req, res) => {
       });
       
       if (!offer) {
+        console.log('❌ Offer not found or expired');
         return res.status(404).json({
           success: false,
           message: 'Offer not found or expired'
@@ -72,6 +107,7 @@ router.post('/', async (req, res) => {
       
       hotel_id = offer.hotel_id;
       bookingType = 'offer';
+      console.log('✅ Using hotel_id from offer:', hotel_id);
       
       // Update offer booking count
       await RamadanOffer.findOneAndUpdate(
@@ -79,15 +115,28 @@ router.post('/', async (req, res) => {
         { $inc: { bookedCount: 1 } }
       );
       
+    } else if (bodyHotelId) {
+      console.log('🔍 Direct hotel booking detected, using hotel_id:', bodyHotelId);
+      // Direct hotel booking without specific room/offer
+      hotel_id = bodyHotelId;
+      bookingType = 'direct';
     } else {
+      console.log('❌ No room_id, offer_id, or hotel_id provided');
       return res.status(400).json({
         success: false,
-        message: 'Either room_id or offer_id is required'
+        message: 'Either room_id, offer_id, or hotel_id is required'
       });
     }
 
+    console.log('✅ Final booking details:', {
+      hotel_id,
+      bookingType,
+      room_id: room_id || 'None',
+      offer_id: offer_id || 'None'
+    });
+
     // Validate children ages if children are specified
-    if (numberofchild > 0) {
+    if ((Number(numberofchild) || 0) > 0) {
       if (!age_child || age_child.length !== numberofchild) {
         return res.status(400).json({
           success: false,
@@ -122,11 +171,15 @@ router.post('/', async (req, res) => {
     }
 
     const booking = new Booking(bookingData);
+    console.log('💾 Saving booking to database:', bookingData);
     await booking.save();
+    console.log('✅ Booking saved successfully with ID:', booking.bookingId);
 
     // Get hotel details for response
     const hotel = await Hotel.findOne({ id: hotel_id })
       .select('name_en name_ar city address_en address_ar contact');
+
+    console.log('🏨 Hotel details for response:', hotel);
 
     res.status(201).json({
       success: true,
@@ -154,6 +207,65 @@ router.post('/', async (req, res) => {
     res.status(400).json({
       success: false,
       message: 'Error creating booking',
+      error: error.message
+    });
+  }
+});
+
+// Test route to check booking data
+router.get('/test', async (req, res) => {
+  try {
+    console.log('🧪 Testing booking creation...');
+    
+    // Check if we have hotels in database
+    const hotels = await Hotel.find({}).limit(3);
+    console.log('🏨 Hotels found:', hotels.length);
+    
+    if (hotels.length > 0) {
+      const firstHotel = hotels[0];
+      console.log('🏨 First hotel:', {
+        id: firstHotel.id,
+        name_en: firstHotel.name_en,
+        name_ar: firstHotel.name_ar,
+        roomsCount: firstHotel.rooms?.length || 0
+      });
+      
+      if (firstHotel.rooms && firstHotel.rooms.length > 0) {
+        const firstRoom = firstHotel.rooms[0];
+        console.log('🛏️ First room:', {
+          id: firstRoom.id,
+          name_en: firstRoom.name_en,
+          name_ar: firstRoom.name_ar
+        });
+      }
+    }
+    
+    // Check existing bookings
+    const bookings = await Booking.find({}).limit(3);
+    console.log('📊 Existing bookings:', bookings.length);
+    
+    if (bookings.length > 0) {
+      const firstBooking = bookings[0];
+      console.log('🔍 First booking:', {
+        bookingId: firstBooking.bookingId,
+        hotel_id: firstBooking.hotel_id,
+        room_id: firstBooking.room_id,
+        fullname: firstBooking.fullname
+      });
+    }
+    
+    res.json({
+      success: true,
+      message: 'Test completed. Check console for details.',
+      hotelsCount: hotels.length,
+      bookingsCount: bookings.length
+    });
+    
+  } catch (error) {
+    console.error('❌ Test route error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Test failed',
       error: error.message
     });
   }

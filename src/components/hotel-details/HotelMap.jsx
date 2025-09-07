@@ -31,6 +31,11 @@ function HotelMap({ hotel }) {
       "Madinah": { lat: 24.4672, lng: 39.6112 } // Prophet's Mosque coordinates
     };
 
+    // Normalize city name
+    const normalizedCity = (hotel.city || '').toString().toLowerCase() === 'madinah'
+      ? 'Madinah'
+      : 'Makkah';
+
     // Ensure numeric coordinates
     const parsedLat = Number(hotel.lat);
     const parsedLng = Number(hotel.lng);
@@ -39,10 +44,10 @@ function HotelMap({ hotel }) {
     // Use hotel coordinates if valid; otherwise fall back to city default
     const hotelCoords = hasValidCoords
       ? { lat: parsedLat, lng: parsedLng }
-      : (cityCoordinates[hotel.city] || cityCoordinates["Makkah"]);
+      : (cityCoordinates[normalizedCity] || cityCoordinates["Makkah"]);
 
     // Calculate distance to Haram
-    const haramCoords = cityCoordinates[hotel.city] || cityCoordinates["Makkah"];
+    const haramCoords = cityCoordinates[normalizedCity] || cityCoordinates["Makkah"];
     const distance = calculateDistance(
       hotelCoords.lat,
       hotelCoords.lng,
@@ -58,7 +63,7 @@ function HotelMap({ hotel }) {
       haramCoords,
       distance: distance.toFixed(2),
       walkingTime,
-      city: hotel.city,
+      city: normalizedCity,
       hasValidCoords
     };
   }, [hotel]);
@@ -74,9 +79,53 @@ function HotelMap({ hotel }) {
   }
 
   const { coordinates, distance, walkingTime, city, hasValidCoords } = mapData;
-  const placeName = `${hotel.name_en || ""} ${hotel.name_ar || ""} ${city}`.trim();
+  const placeName = `${hotel.name_en || ""} ${hotel.name_ar || ""}`.trim();
   const placeQuery = encodeURIComponent(placeName);
-  const embedSrc = `https://www.google.com/maps?q=${placeQuery}&z=18&output=embed`;
+  
+  // Function to convert short URLs to full Google Maps URLs
+  const convertToFullMapsUrl = (url) => {
+    if (!url || typeof url !== 'string') return null;
+    
+    // If it's already a full Google Maps URL, return as is
+    if (url.includes('www.google.com/maps')) {
+      return url;
+    }
+    
+    // If it's a short URL (maps.app.goo.gl), we can't embed it directly
+    // So we'll use the hotel name as fallback for embedding
+    if (url.includes('maps.app.goo.gl') || url.includes('goo.gl/maps')) {
+      // For embedding, use hotel name search
+      return `https://www.google.com/maps?q=${placeQuery}`;
+    }
+    
+    // If it contains coordinates, extract them
+    const coordMatch = url.match(/@(-?\d+\.?\d*),(-?\d+\.?\d*)/);
+    if (coordMatch) {
+      const [, lat, lng] = coordMatch;
+      return `https://www.google.com/maps/@${lat},${lng},17z`;
+    }
+    
+    // If it's a search query, use it directly
+    if (url.includes('maps?q=')) {
+      return url;
+    }
+    
+    // If it's a place URL, try to extract place info
+    const placeMatch = url.match(/maps\/place\/([^\/]+)/);
+    if (placeMatch) {
+      const placeName = decodeURIComponent(placeMatch[1].replace(/\+/g, ' '));
+      return `https://www.google.com/maps?q=${encodeURIComponent(placeName)}`;
+    }
+    
+    return null;
+  };
+  
+  const fullMapsUrl = convertToFullMapsUrl(hotel.locationLink);
+  // For opening in Google Maps, use original URL if available, otherwise use converted URL
+  const mapsQuery = hotel.locationLink || fullMapsUrl || `https://www.google.com/maps?q=${placeQuery}`;
+  const embedSrc = fullMapsUrl 
+    ? `${fullMapsUrl}${fullMapsUrl.includes('?') ? '&' : '?'}output=embed`
+    : `https://www.google.com/maps?q=${placeQuery}&z=18&output=embed`;
   const isMakkah = city === "Makkah";
   const haramName = isMakkah ? "الحرم المكي الشريف" : "المسجد النبوي الشريف";
   const haramNameEn = isMakkah ? "Holy Kaaba" : "Prophet's Mosque";
@@ -102,13 +151,23 @@ function HotelMap({ hotel }) {
         {/* Map Actions */}
         <div className={classes.mapActions}>
           <a 
-            href={`https://www.google.com/maps?q=${placeQuery}`}
+            href={mapsQuery}
             target="_blank"
             rel="noopener noreferrer"
             className={classes.openInGoogleMaps}
           >
             {locale === "en" ? "Open in Google Maps" : "افتح في خرائط جوجل"}
           </a>
+          {hotel.locationLink && hotel.locationLink.includes('maps.app.goo.gl') && (
+            <div className={classes.mapNote}>
+              <small>
+                {locale === "en" 
+                  ? "Note: Short URL detected. Click 'Open in Google Maps' for exact location." 
+                  : "ملاحظة: تم اكتشاف رابط مختصر. اضغط 'افتح في خرائط جوجل' للحصول على الموقع الدقيق."
+                }
+              </small>
+            </div>
+          )}
           <a
             href={`https://www.google.com/maps/dir/?api=1&destination=${placeQuery}`}
             target="_blank"

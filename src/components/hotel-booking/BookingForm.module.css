@@ -120,19 +120,19 @@
   width: 100%;
   height: 48px;
   border-radius: 4px;
-  background: #f5bd03;
+  background: #f19b2d;
 
   font-size: 16px;
   font-weight: 600;
   line-height: 19.5px;
-  color: #112211;
+  color: #ffffff;
 
   transition: 0.15s ease;
 }
 
 .bookBtn:hover {
-  background: #112211;
-  color: #f5bd03;
+  background: #d88725;
+  color: #ffffff;
 }
 
 .bookBtn:active {

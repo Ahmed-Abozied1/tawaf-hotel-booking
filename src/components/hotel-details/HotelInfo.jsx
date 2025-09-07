@@ -33,6 +33,16 @@ function HotelInfo({ hotel }) {
           </p>
         </div>
 
+        {/* Hotel Rating */}
+        <div className={classes.ratingSection}>
+          <div className={classes.ratingDisplay}>
+            <Rating rating={hotel.rating || hotel.starsNumber} />
+            <span className={classes.ratingText}>
+              {hotel.rating || hotel.starsNumber}/5
+            </span>
+          </div>
+        </div>
+
         {/* Hotel Details */}
         <div className={classes.detailsSection}>
           <h3 className={classes.sectionTitle}>
@@ -47,7 +57,7 @@ function HotelInfo({ hotel }) {
                   {locale === "en" ? "Rating" : "التقييم"}
                 </span>
                 <span className={classes.detailValue}>
-                  {hotel.starsNumber}/5
+                  {hotel.rating || hotel.starsNumber}/5
                 </span>
               </div>
             </div>
@@ -59,7 +69,7 @@ function HotelInfo({ hotel }) {
                   {locale === "en" ? "Hotel Type" : "نوع الفندق"}
                 </span>
                 <span className={classes.detailValue}>
-                  {hotel.starsNumber >= 4 ? 
+                  {(hotel.rating || hotel.starsNumber) >= 4 ? 
                    (locale === "en" ? "Luxury" : "فاخر") : 
                    (locale === "en" ? "Standard" : "عادي")}
                 </span>

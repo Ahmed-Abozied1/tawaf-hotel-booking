@@ -16,7 +16,7 @@ function HotelGallery({ hotel }) {
   }, []);
 
   // Safety check for hotel object
-  if (!hotel || !hotel.image) {
+  if (!hotel) {
     return (
       <div className={classes.galleryContainer}>
         <div className={classes.mainImageWrapper}>
@@ -38,15 +38,23 @@ function HotelGallery({ hotel }) {
     );
   }
 
-  // Generate multiple images for the hotel with safety checks
-  const images = [
-    hotel.image || "/images/placeholder-hotel.jpg",
-    "/images/hotel-image-1.jpeg",
-    "/images/hotel-image-2.jpeg",
-    "/images/hotel-image-3.jpeg",
-    "/images/hotel-image-4.jpeg",
-    "/images/hotel-image-5.jpeg"
-  ].filter(Boolean);
+  // Use hotel images from database
+  let images = [];
+  
+  // Add main image if available
+  if (hotel.mainImage) {
+    images.push(hotel.mainImage);
+  }
+  
+  // Add additional images if available
+  if (hotel.images && Array.isArray(hotel.images)) {
+    images = images.concat(hotel.images);
+  }
+  
+  // Fallback to placeholder if no images
+  if (images.length === 0) {
+    images = ["/images/placeholder-hotel.jpg"];
+  }
 
   // Don't render until mounted
   if (!isMounted) {

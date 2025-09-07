@@ -24,7 +24,12 @@
 .image {
   object-fit: cover;
   border-radius: 12px;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
+
+/* removed overlay to restore previous design */
 
 /* Price Badge - Left Side */
 .priceBadge {
@@ -62,8 +67,8 @@
 
 /* Book Button inside Price Badge */
 .priceBadge .bookNowButton {
-  background: #f59e0b;
-  color: white;
+  background: #f19b2d;
+  color: #ffffff;
   border: none;
   padding: 8px 16px;
   border-radius: 8px;
@@ -80,7 +85,7 @@
 }
 
 .priceBadge .bookNowButton:hover {
-  background: #d97706;
+  background: #d88725;
   box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
 }
 
@@ -211,8 +216,8 @@
 }
 
 .bookNowButton {
-  background: #f59e0b;
-  color: white;
+  background: #f19b2d;
+  color: #ffffff;
   border: none;
   padding: 8px 16px;
   border-radius: 12px;
@@ -232,17 +237,17 @@
 }
 
 .bookNowButton:hover {
-  background: #d97706;
+  background: #d88725;
   box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
 }
 
 .bookNowButton:active {
-  background: #d97706;
+  background: #d88725;
 }
 
 .bookButton {
-  background: #f59e0b;
-  color: white;
+  background: #f19b2d;
+  color: #ffffff;
   border: none;
   padding: 16px 32px;
   border-radius: 12px;
@@ -255,12 +260,12 @@
 }
 
 .bookButton:hover {
-  background: #d97706;
+  background: #d88725;
   box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
 }
 
 .bookButton:active {
-  background: #d97706;
+  background: #e6aa02;
 }
 
 /* Price and Book Button Section */
@@ -317,7 +322,7 @@
 
 /* Book Button in Content */
 .content .bookNowButton {
-  background: #f59e0b;
+  background: #f19b2d;
   color: white;
   border: none;
   padding: 8px 16px;
@@ -337,7 +342,7 @@
 }
 
 .content .bookNowButton:hover {
-  background: #d97706;
+  background: #d88725;
   box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
 }
 

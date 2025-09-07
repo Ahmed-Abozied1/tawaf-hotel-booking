@@ -6,6 +6,10 @@
   margin-bottom: 0;
 }
 
+.open {
+  z-index: 3000000; /* ensure open calendar overlays neighbors */
+}
+
 .label {
   display: block;
   font-size: 12px;

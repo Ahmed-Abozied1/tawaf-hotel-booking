@@ -5,11 +5,17 @@ import classes from "./Reviews.module.css";
 import ReviewRow from "./ReviewRow";
 import ReviewForm from "./ReviewForm";
 import Pagination from "./Pagination";
+import { getReviewsByHotelId, getAverageRating, getReviewsCount } from "@/data/reviews";
 
 function Reviews({ hotel, reviews, onReviewSubmit }) {
   const locale = useLocale();
 
-  // Sample reviews data - you can replace this with real data
+  // Get reviews from the new data structure
+  const hotelReviews = hotel ? getReviewsByHotelId(hotel.id) : [];
+  const averageRating = hotel ? getAverageRating(hotel.id) : 4.8;
+  const reviewsCount = hotel ? getReviewsCount(hotel.id) : 0;
+
+  // Sample reviews data - fallback if no specific reviews found
   const sampleReviews = [
     {
       id: 1,
@@ -50,7 +56,7 @@ function Reviews({ hotel, reviews, onReviewSubmit }) {
   ];
 
   // Handle different review data structures
-  let currentReviews = sampleReviews;
+  let currentReviews = hotelReviews.length > 0 ? hotelReviews : sampleReviews;
   
   if (reviews) {
     if (Array.isArray(reviews)) {
@@ -75,7 +81,23 @@ function Reviews({ hotel, reviews, onReviewSubmit }) {
 
   // Ensure currentReviews is always an array
   if (!Array.isArray(currentReviews)) {
-    currentReviews = sampleReviews;
+    currentReviews = hotelReviews.length > 0 ? hotelReviews : sampleReviews;
+  }
+
+  // Convert hotel reviews to the expected format if they exist
+  if (hotelReviews.length > 0) {
+    currentReviews = hotelReviews.map(review => ({
+      id: review.id,
+      user: {
+        name: locale === "en" ? review.customerNameEn : review.customerName,
+        avatar: "/images/user.png",
+        rating: review.rating
+      },
+      date: review.date,
+      rating: review.rating,
+      comment: locale === "en" ? review.comment_en : review.comment_ar,
+      helpful: review.helpful
+    }));
   }
 
   return (
@@ -88,13 +110,13 @@ function Reviews({ hotel, reviews, onReviewSubmit }) {
           </h2>
           <div className={classes.stats}>
             <div className={classes.rating}>
-              <span className={classes.ratingNumber}>4.8</span>
+              <span className={classes.ratingNumber}>{averageRating}</span>
               <span className={classes.ratingText}>
                 {locale === "en" ? "out of 5" : "من 5"}
               </span>
             </div>
             <div className={classes.reviewCount}>
-              <span className={classes.countNumber}>{currentReviews.length}</span>
+              <span className={classes.countNumber}>{reviewsCount || currentReviews.length}</span>
               <span className={classes.countText}>
                 {locale === "en" ? "reviews" : "تقييم"}
               </span>

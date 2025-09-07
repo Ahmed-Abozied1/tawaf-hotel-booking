@@ -1,5 +1,5 @@
 import classes from "./CountryCodeSelector.module.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { callingCountries } from "country-data";
 import { useLocale } from "next-intl";
 import Image from "next/image";
@@ -16,12 +16,39 @@ const countriesWithCodes = callingCountries.all.map((country) => ({
 
 // countriesWithCodes.sort((a, b) => a.country.localeCompare(b.country));
 
-const CountryCodeSelector = () => {
+const priorityListEn = [
+  "Saudi Arabia",
+  "Egypt",
+  "United Arab Emirates",
+  "Kuwait",
+  "Qatar",
+  "Oman",
+  "Bahrain",
+];
+
+const priorityListAr = [
+  "المملكة العربية السعودية",
+  "مصر",
+  "الإمارات العربية المتحدة",
+  "الكويت",
+  "قطر",
+  "عمان",
+  "البحرين",
+];
+
+const CountryCodeSelector = ({ onCodeChange }) => {
   const locale = useLocale();
   const [selectedCountryObj, setSelectedCountryObj] = useState(
     countriesWithCodes[192]
   );
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    if (typeof onCodeChange === "function") {
+      onCodeChange(selectedCountryObj.code);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleDropdownToggle = () => {
     setIsDropdownOpen((prev) => !prev);
@@ -34,6 +61,9 @@ const CountryCodeSelector = () => {
     );
 
     setSelectedCountryObj(selectedCountryObj);
+    if (typeof onCodeChange === "function") {
+      onCodeChange(selectedCountryObj.code);
+    }
     handleDropdownToggle();
   };
 
@@ -51,7 +81,15 @@ const CountryCodeSelector = () => {
         </div>
         {isDropdownOpen ? (
           <div className={classes.countriesDropdown}>
-            {Object.keys(getCountries(locale)).map((country) => (
+            {(() => {
+              const mapping = getCountries(locale);
+              const entries = Object.keys(mapping);
+              const priority = locale === 'ar' ? priorityListAr : priorityListEn;
+              const prioritized = entries.filter(c => priority.includes(c));
+              const rest = entries.filter(c => !priority.includes(c));
+              const ordered = [...prioritized, ...rest];
+              return ordered;
+            })().map((country) => (
               <span
                 key={country}
                 className={`${classes.option} ${

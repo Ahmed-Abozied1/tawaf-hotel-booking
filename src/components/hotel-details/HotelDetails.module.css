@@ -22,6 +22,8 @@
   padding: 20px 20px;
 }
 
+
+
 .mainContent {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -166,6 +168,19 @@
   background: #f3f4f6;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.amenityIconContainer {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid #e5e7eb;
 }
 
 .amenityIcon {

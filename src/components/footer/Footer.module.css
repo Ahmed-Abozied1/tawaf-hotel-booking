@@ -34,8 +34,8 @@
 }
 
 .companyDescription {
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.7;
   color: #4a5568;
   margin: 0;
   font-family: var(--font-poppins), sans-serif;
@@ -69,7 +69,7 @@
 }
 
 .sectionTitle {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   color: #2d3748;
   margin: 0 0 16px 0;
@@ -86,7 +86,7 @@
 }
 
 .footerLink {
-  font-size: 14px;
+  font-size: 16px;
   color: #4a5568;
   text-decoration: none;
   font-family: var(--font-poppins), sans-serif;
@@ -104,7 +104,7 @@
 }
 
 .copyright {
-  font-size: 14px;
+  font-size: 15px;
   color: #718096;
   font-family: var(--font-poppins), sans-serif;
 }
@@ -115,7 +115,7 @@
 }
 
 .legalLink {
-  font-size: 14px;
+  font-size: 15px;
   color: #4a5568;
   text-decoration: none;
   font-family: var(--font-poppins), sans-serif;
@@ -130,6 +130,21 @@
   
   .companySection {
     grid-column: 1 / -1;
+  }
+  
+  .sectionTitle {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  .footerLink,
+  .contactItem {
+    font-size: 16px;
+  }
+  
+  .companyDescription {
+    font-size: 16px;
+    line-height: 1.6;
   }
   
   .bottomBar {
@@ -164,17 +179,23 @@
   }
   
   .sectionTitle {
-    font-size: 15px;
+    font-size: 20px;
+    font-weight: 700;
   }
   
   .footerLink,
   .contactItem {
-    font-size: 13px;
+    font-size: 17px;
+  }
+  
+  .companyDescription {
+    font-size: 17px;
+    line-height: 1.75;
   }
   
   .copyright,
   .legalLink {
-    font-size: 12px;
+    font-size: 15px;
   }
   
   .bottomBar {

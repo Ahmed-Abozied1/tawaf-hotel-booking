@@ -4,23 +4,65 @@ import { useState } from "react";
 import { useLocale } from "next-intl";
 import Image from "next/image";
 import classes from "./RoomCard.module.css";
+import BookingModal from "./BookingModal";
 
-function RoomCard({ room }) {
+function RoomCard({ room, hotel }) {
   const locale = useLocale();
   const [isLoading, setIsLoading] = useState(false);
+  const [showBooking, setShowBooking] = useState(false);
+  const [imageLoading, setImageLoading] = useState(true);
+
+  // Price fallbacks to support different room data shapes
+  const currencyLabel = locale === "en" ? "SAR" : "ريال";
+  const originalPriceVal =
+    room?.originalPrice ?? room?.original_price ?? null;
+  const currentPriceVal =
+    room?.currentPrice ?? room?.price ?? null;
 
   const handleBooking = async () => {
-    setIsLoading(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    setIsLoading(false);
-    
-    // Here you would typically redirect to booking page or show booking modal
-    alert(locale === "en" ? "Redirecting to booking..." : "جاري التوجيه إلى صفحة الحجز...");
+    setShowBooking(true);
+  };
+
+  // Get room image - use first image from room.images array or fallback
+  const roomImages = room?.images && Array.isArray(room.images) && room.images.length > 0 
+    ? room.images 
+    : ["/images/placeholder-hotel.jpg"];
+  const roomImage = roomImages[0];
+  const hasMultipleImages = roomImages.length > 1;
+  
+  // Handle image error fallback
+  const handleImageError = () => {
+    setImageLoading(false);
   };
 
   return (
     <div className={classes.card}>
+      {/* Room Image */}
+      <div className={classes.imageContainer}>
+        {imageLoading && (
+          <div className={classes.imageLoader}>
+            <div className={classes.spinner}></div>
+          </div>
+        )}
+        <Image
+          src={roomImage}
+          alt={room[`name_${locale}`] || "Room"}
+          width={300}
+          height={200}
+          className={`${classes.roomImage} ${imageLoading ? classes.imageLoading : ''}`}
+          priority={false}
+          onLoad={() => setImageLoading(false)}
+          onError={handleImageError}
+        />
+        {hasMultipleImages && (
+          <div className={classes.imageCount}>
+            <span className={classes.imageCountText}>
+              +{roomImages.length - 1}
+            </span>
+          </div>
+        )}
+      </div>
+      
       <div className={classes.content}>
         <div className={classes.header}>
           <h3 className={classes.roomName}>
@@ -65,34 +107,45 @@ function RoomCard({ room }) {
           ))}
         </div>
 
-        <div className={classes.priceContainer}>
-          <div className={classes.priceInfo}>
-            <span className={classes.originalPrice}>
-              <span className={classes.originalPriceNumber}>{room.originalPrice}</span>
-              <span className={classes.originalPriceCurrency}>{locale === "en" ? "SAR" : "ريال"}</span>
-            </span>
-            <span className={classes.currentPrice}>
-              <span className={classes.currentPriceNumber}>{room.currentPrice}</span>
-              <span className={classes.currentPriceCurrency}>{locale === "en" ? "SAR" : "ريال"}</span>
-            </span>
-            <span className={classes.taxText}>
-              {locale === "en" ? "Including taxes & fees" : "شامل الضرائب والرسوم"}
-            </span>
+        {currentPriceVal != null && (
+          <div className={classes.priceContainer}>
+            <div className={classes.priceInfo}>
+              {originalPriceVal != null && Number(originalPriceVal) > Number(currentPriceVal) && (
+                <span className={classes.originalPrice}>
+                  <span className={classes.originalPriceNumber}>{originalPriceVal}</span>
+                  <span className={classes.originalPriceCurrency}>{currencyLabel}</span>
+                </span>
+              )}
+              <span className={classes.currentPrice}>
+                <span className={classes.currentPriceNumber}>{currentPriceVal}</span>
+                <span className={classes.currentPriceCurrency}>{currencyLabel}</span>
+              </span>
+              <span className={classes.taxText}>
+                {locale === "en" ? "Including taxes & fees" : "شامل الضرائب والرسوم"}
+              </span>
+            </div>
+            
+            <button
+              className={classes.bookButton}
+              onClick={handleBooking}
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <div className={classes.spinner}></div>
+              ) : (
+                locale === "en" ? "Request Booking" : "طلب حجز"
+              )}
+            </button>
           </div>
-          
-          <button
-            className={classes.bookButton}
-            onClick={handleBooking}
-            disabled={isLoading}
-          >
-            {isLoading ? (
-              <div className={classes.spinner}></div>
-            ) : (
-              locale === "en" ? "Request Booking" : "طلب حجز"
-            )}
-          </button>
-        </div>
+        )}
       </div>
+      <BookingModal
+        isOpen={showBooking}
+        room={room}
+        hotel={hotel}
+        onClose={() => setShowBooking(false)}
+        onConfirm={() => setShowBooking(false)}
+      />
     </div>
   );
 }

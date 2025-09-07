@@ -1,0 +1,337 @@
+/* Skeleton Base */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  display: block;
+}
+
+.skeleton.animated {
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Skeleton Variants */
+.text {
+  height: 20px;
+  margin-bottom: 8px;
+}
+
+.circular {
+  border-radius: 50%;
+}
+
+.rectangular {
+  border-radius: 8px;
+}
+
+/* Card Skeleton */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  margin: 10px 0;
+}
+
+.cardImage {
+  width: 100%;
+  height: 200px;
+  margin-bottom: 16px;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardTitle {
+  height: 24px;
+  width: 70%;
+}
+
+.cardSubtitle {
+  height: 18px;
+  width: 50%;
+}
+
+.cardDescription {
+  height: 16px;
+  width: 90%;
+}
+
+/* Table Skeleton */
+.table {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  margin: 10px 0;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tableHeaderCell {
+  height: 20px;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.tableCell {
+  height: 16px;
+}
+
+/* List Skeleton */
+.list {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  margin: 10px 0;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.listItem:last-child {
+  margin-bottom: 0;
+}
+
+.listAvatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.listContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.listTitle {
+  height: 18px;
+  width: 60%;
+}
+
+.listSubtitle {
+  height: 14px;
+  width: 40%;
+}
+
+/* Hotel Card Skeleton */
+.hotelCard {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  margin: 10px 0;
+}
+
+.hotelImage {
+  width: 100%;
+  height: 200px;
+}
+
+.hotelContent {
+  padding: 20px;
+}
+
+.hotelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.hotelTitle {
+  height: 24px;
+  width: 70%;
+}
+
+.hotelRating {
+  height: 20px;
+  width: 60px;
+}
+
+.hotelLocation {
+  height: 18px;
+  width: 50%;
+  margin-bottom: 16px;
+}
+
+.hotelAmenities {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.amenity {
+  height: 16px;
+  width: 60px;
+}
+
+.hotelFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hotelPrice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.price {
+  height: 24px;
+  width: 80px;
+}
+
+.originalPrice {
+  height: 16px;
+  width: 60px;
+}
+
+.bookButton {
+  height: 40px;
+  width: 120px;
+  border-radius: 8px;
+}
+
+/* Booking Form Skeleton */
+.bookingForm {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  margin: 10px 0;
+}
+
+.formTitle {
+  height: 28px;
+  width: 60%;
+  margin-bottom: 24px;
+}
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldLabel {
+  height: 16px;
+  width: 30%;
+}
+
+.fieldInput {
+  height: 44px;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.submitButton {
+  height: 48px;
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* Container */
+.container {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    padding: 16px;
+  }
+  
+  .cardImage {
+    height: 150px;
+  }
+  
+  .hotelImage {
+    height: 150px;
+  }
+  
+  .hotelContent {
+    padding: 16px;
+  }
+  
+  .bookingForm {
+    padding: 20px;
+  }
+  
+  .tableHeader,
+  .tableRow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .listItem {
+    gap: 8px;
+  }
+  
+  .listAvatar {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .skeleton {
+    background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+  }
+  
+  .card,
+  .table,
+  .list,
+  .hotelCard,
+  .bookingForm {
+    background: #1f2937;
+    border-color: #374151;
+  }
+  
+  .tableHeader {
+    border-bottom-color: #374151;
+  }
+}

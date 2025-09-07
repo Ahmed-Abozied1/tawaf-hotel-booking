@@ -6,33 +6,43 @@
 .mainTitle {
   margin-bottom: 20px;
 
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 29.26px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
   color: #112211;
 }
 
 [dir="rtl"] .mainTitle {
-  font-size: 22px;
+  font-size: 26px;
 }
 
 .content {
   margin-bottom: 10px;
 
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
-  line-height: 22px;
+  line-height: 26px;
   color: #112211;
 }
 
 [dir="rtl"] :where(.content) {
-  font-size: 15px;
-  font-weight: 300;
+  font-size: 17px;
+  font-weight: 400;
   line-height: 30px;
 }
 
 @media (max-width: 590px) {
   .main {
     margin-top: 140px;
+  }
+
+  .mainTitle {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .content {
+    font-size: 16px;
+    line-height: 26px;
   }
 }
